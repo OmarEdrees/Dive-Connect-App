@@ -61,7 +61,7 @@ class SignUpTab extends StatelessWidget {
                       controller: context.signUpCubit.emailController,
                     ),
                     CustomTextFormFieldWithTitle(
-                      title: "Phone Number",
+                      title: LocaleKeys.auth_PhoneNumber.tr(),
                       controller: context.signUpCubit.phoneController,
                     ),
                     CustomTextFormFieldWithTitle(

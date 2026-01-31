@@ -1,6 +1,8 @@
 import 'package:dive_connect/core/utilies/extensions/app_extensions.dart';
 import 'package:dive_connect/core/utilies/styles/app_text_styles.dart';
 import 'package:dive_connect/features/auth/complete_profile/diver/models/diver_model.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class CustomDropDownButtonFormField extends StatelessWidget {
@@ -84,7 +86,7 @@ class CustomDropDownButtonFormField extends StatelessWidget {
                     borderSide: BorderSide.none,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  hintText: hintText ?? "Select Your Role",
+                  hintText: hintText ?? LocaleKeys.auth_SelectYourRole.tr(),
                   hintStyle: AppTextStyles.title16White500,
                   filled: true,
                   fillColor: Colors.grey.withOpacity(0.2),

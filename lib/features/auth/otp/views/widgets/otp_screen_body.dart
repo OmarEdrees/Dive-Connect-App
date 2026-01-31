@@ -9,6 +9,8 @@ import 'package:dive_connect/features/auth/forget_password/views/widgets/custom_
 import 'package:dive_connect/features/auth/otp/view_models/cubit/otp_cubit.dart';
 import 'package:dive_connect/features/auth/otp/views/widgets/otp_verification_field.dart';
 import 'package:dive_connect/features/auth/otp/views/widgets/didnot_receive_code.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 
@@ -24,28 +26,28 @@ class OtpScreenBody extends StatelessWidget {
         if (state is OtpSuccess) {
           context.pushReplacementNamed(RouteNames.changePasswordScreen);
           showCustomDialog(
-            title: 'Success',
-            description: 'Otp verified successfully',
+            title: LocaleKeys.auth_Success.tr(),
+            description: LocaleKeys.auth_OtpVerified.tr(),
             dialogType: DialogType.success,
           );
         }
         if (state is OtpFailure) {
           showCustomDialog(
-            title: 'Failure',
+            title: LocaleKeys.auth_Failure.tr(),
             description: state.message,
             dialogType: DialogType.error,
           );
         }
         if (state is ResendOtpSuccess) {
           showCustomDialog(
-            title: 'Success',
-            description: 'Check your email',
+            title: LocaleKeys.auth_Success.tr(),
+            description: LocaleKeys.auth_CheckYourEmail.tr(),
             dialogType: DialogType.success,
           );
         }
         if (state is ResendOtpFailure) {
           showCustomDialog(
-            title: 'Failure',
+            title: LocaleKeys.auth_Failure.tr(),
             description: state.message,
             dialogType: DialogType.error,
           );
@@ -65,12 +67,12 @@ class OtpScreenBody extends StatelessWidget {
               ),
               SizedBox(height: SizeConfig.height * 0.03),
               Text(
-                'Enter verification code',
+                LocaleKeys.auth_EnterVerification.tr(),
                 style: AppTextStyles.title24WhiteW700,
               ),
               SizedBox(height: SizeConfig.height * 0.015),
               Text(
-                '8-digit code sent to your email',
+                LocaleKeys.auth_digitCode.tr(),
                 style: AppTextStyles.title14White70,
               ),
               SizedBox(height: SizeConfig.height * 0.01),

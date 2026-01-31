@@ -1,4 +1,6 @@
+import 'dart:developer';
 import 'dart:io';
+import 'package:dive_connect/core/constants/error_handler.dart';
 import 'package:dive_connect/core/di/dependancy_injection.dart';
 import 'package:dive_connect/core/helper/location/get_current_location.dart';
 import 'package:dive_connect/core/helper/location/location_permission.dart';
@@ -55,7 +57,8 @@ class AddTripCubit extends Cubit<AddTripState> {
       );
       emit(AddTripSuccess());
     } catch (e) {
-      emit(AddTripFailure(errorMessage: e.toString()));
+      log('6666666666666666666666666666666666666666${e.toString()}');
+      emit(AddTripFailure(errorMessage: ErrorHandler.getErrorMessage(e)));
     }
   }
 
@@ -69,7 +72,8 @@ class AddTripCubit extends Cubit<AddTripState> {
         emit(PickImageSuccess());
       }
     } on Exception catch (e) {
-      emit(PickImageFailure(errorMessage: e.toString()));
+      log('0000000000000000000000000000000000000000000000${e.toString()}');
+      emit(PickImageFailure(errorMessage: ErrorHandler.getErrorMessage(e)));
     }
   }
 }

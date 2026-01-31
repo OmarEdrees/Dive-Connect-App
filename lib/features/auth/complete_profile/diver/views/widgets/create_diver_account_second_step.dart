@@ -9,6 +9,8 @@ import 'package:dive_connect/features/auth/complete_profile/tourist/views/widget
 import 'package:dive_connect/features/auth/complete_profile/tourist/views/widgets/step_title.dart';
 import 'package:dive_connect/features/auth/complete_profile/tourist/views/widgets/upload_image.dart';
 import 'package:dive_connect/features/auth/complete_profile/diver/view_model/create_diver_account_cubit.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -24,11 +26,11 @@ class CreateDiverAccountSecondStep extends StatelessWidget {
           spacing: context.screenHeight * 0.005,
           children: [
             StepTitle(
-              title: "Verification & Certification",
+              title: LocaleKeys.auth_Verification.tr(),
               onPressed: () => cubit.previousStep(),
             ),
             Text(
-              "Enter your details to showcase your diving expertise and connect with more clients. 🤿",
+              LocaleKeys.auth_EnterYourDetails.tr(),
               style: AppTextStyles.title16darkBlueColorW500,
               textAlign: TextAlign.center,
             ),
@@ -42,13 +44,13 @@ class CreateDiverAccountSecondStep extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CustomTextFormFieldWithTitle(
-                    title: "CDWS Diving Card Number",
+                    title: LocaleKeys.auth_CDWSDiving.tr(),
                     hintText: "0000000000",
                     controller: context
                         .createDiverAccountCubit.divingCardNumberController,
                   ),
                   CustomDatePicker(
-                    title: "Expirty Date",
+                    title: LocaleKeys.auth_ExpirtyDate.tr(),
                     onChanged: (p0) {
                       cubit.dateOfExpiryController.text = p0.toString();
                     },
@@ -60,13 +62,13 @@ class CreateDiverAccountSecondStep extends StatelessWidget {
                           ),
                         )
                       : UploadImage(
-                          title: "Valid CDWS Diving Card Photo",
+                          title: LocaleKeys.auth_ValidCDWS.tr(),
                           onTap: () =>
                               cubit.pickCertification(context: context),
                           file: cubit.certificationImage,
                         ),
                   CustomDropDownButton(
-                    title: "Years of Diving Experience",
+                    title: LocaleKeys.auth_YearsOfDiving.tr(),
                     items: ["0", "1", "2", "3", "4", "5"],
                     value: cubit.yearOfDivingController.text.isEmpty
                         ? null
@@ -81,7 +83,7 @@ class CreateDiverAccountSecondStep extends StatelessWidget {
                         cubit.divingLocationController.text.isEmpty
                             ? null
                             : cubit.divingLocationController.text,
-                    title: "Diving Locations",
+                    title: LocaleKeys.auth_DivingLocations.tr(),
                     onChanged: (p0) {
                       cubit.updateDivingLocation(p0.toString());
                     },
@@ -93,7 +95,7 @@ class CreateDiverAccountSecondStep extends StatelessWidget {
                         cubit.divingCertificationController.text.isEmpty
                             ? ""
                             : cubit.divingCertificationController.text,
-                    title: "Professional Diving Certifications",
+                    title: LocaleKeys.auth_ProfessionalDiving.tr(),
                     onChanged: (p0) {
                       cubit.updateDivingCertification(p0.toString());
                     },

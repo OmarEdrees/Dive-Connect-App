@@ -29,7 +29,7 @@ class ForgetPasswordScreenBody extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      "We will send you an email to reset your password",
+                      LocaleKeys.auth_WeWill.tr(),
                       style: AppTextStyles.title16White,
                       textAlign: TextAlign.center,
                     ),

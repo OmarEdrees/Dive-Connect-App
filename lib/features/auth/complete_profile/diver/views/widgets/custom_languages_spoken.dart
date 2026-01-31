@@ -1,4 +1,6 @@
 import 'package:dive_connect/core/components/custom_text_form_field_title.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:multi_select_flutter/chip_display/multi_select_chip_display.dart';
 import 'package:multi_select_flutter/dialog/multi_select_dialog_field.dart';
@@ -6,7 +8,8 @@ import 'package:multi_select_flutter/util/multi_select_item.dart';
 
 class CustomLanguagesSpoken extends StatelessWidget {
   const CustomLanguagesSpoken({
-    super.key, this.onSelectionChanged,
+    super.key,
+    this.onSelectionChanged,
   });
   final Function(List<String>)? onSelectionChanged;
   @override
@@ -15,7 +18,7 @@ class CustomLanguagesSpoken extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomTextFormFieldTitle(
-          title: "Languages Spoken",
+          title: LocaleKeys.auth_LanguagesSpoken.tr(),
         ),
         Container(
           width: double.infinity,
@@ -43,11 +46,11 @@ class CustomLanguagesSpoken extends StatelessWidget {
             ]
                 .map((language) => MultiSelectItem<String>(language, language))
                 .toList(),
-            title: Text("Select Languages"),
+            title: Text(LocaleKeys.auth_SelectLanguages.tr()),
             selectedColor: Colors.blue,
-            buttonText: Text("Choose Languages"),
+            buttonText: Text(LocaleKeys.auth_ChooseLanguages.tr()),
             onConfirm: (values) {},
-            onSelectionChanged:onSelectionChanged ,
+            onSelectionChanged: onSelectionChanged,
             chipDisplay: MultiSelectChipDisplay(
               chipColor: Colors.blue.shade100,
               textStyle: TextStyle(color: Colors.black),

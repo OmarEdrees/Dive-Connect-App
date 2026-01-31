@@ -1,11 +1,14 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:dive_connect/core/components/custom_text_form_field_title.dart';
 import 'package:dive_connect/core/utilies/extensions/app_extensions.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class CustomPickCountryFormField extends StatelessWidget {
   const CustomPickCountryFormField({
-    super.key, this.onChanged,
+    super.key,
+    this.onChanged,
   });
   final Function(CountryCode)? onChanged;
   @override
@@ -14,7 +17,7 @@ class CustomPickCountryFormField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomTextFormFieldTitle(
-          title: "Nationality",
+          title: LocaleKeys.auth_Nationality.tr(),
         ),
         Container(
           width: double.infinity,
@@ -28,14 +31,14 @@ class CustomPickCountryFormField extends StatelessWidget {
               horizontal: context.screenWidth * 0.02,
               vertical: context.screenHeight * 0.003,
             ),
-            onChanged:onChanged ,
+            onChanged: onChanged,
             showCountryOnly: true,
             showOnlyCountryWhenClosed: true,
             alignLeft: true,
             initialSelection: "EG",
             textStyle: TextStyle(color: Colors.black, fontSize: 16),
             searchDecoration: InputDecoration(
-              hintText: "Enter country...",
+              hintText: LocaleKeys.auth_EnterCountry.tr(),
               filled: true,
               fillColor: Colors.white,
               border: OutlineInputBorder(

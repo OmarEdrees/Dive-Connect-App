@@ -4,6 +4,8 @@ import 'package:dive_connect/core/utilies/styles/app_text_styles.dart';
 import 'package:dive_connect/features/auth/otp/view_models/cubit/otp_cubit.dart';
 import 'package:dive_connect/features/auth/otp/views/widgets/otp_input_field.dart';
 import 'package:dive_connect/features/auth/otp/views/widgets/otp_success_icon.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -30,7 +32,7 @@ class OtpVerificationField extends StatelessWidget {
                       padding: EdgeInsets.symmetric(
                           vertical: SizeConfig.height * 0.01),
                       child: Text(
-                        'Verification successful!',
+                        LocaleKeys.auth_VerificationSuccessful.tr(),
                         style: AppTextStyles.title14White600,
                         textAlign: TextAlign.center,
                       ),
@@ -41,4 +43,3 @@ class OtpVerificationField extends StatelessWidget {
     );
   }
 }
-

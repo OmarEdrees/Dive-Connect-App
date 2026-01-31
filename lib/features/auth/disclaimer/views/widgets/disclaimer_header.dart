@@ -1,6 +1,8 @@
 import 'package:dive_connect/core/utilies/assets/images/app_images.dart';
 import 'package:dive_connect/core/utilies/sizes/sized_config.dart';
 import 'package:dive_connect/core/utilies/styles/app_text_styles.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class DisclaimerHeader extends StatelessWidget {
@@ -47,7 +49,7 @@ class DisclaimerHeader extends StatelessWidget {
                 size: SizeConfig.width * 0.1,
               ),
               Text(
-                'Legal Disclaimer\nDiveConnectNow',
+                '${LocaleKeys.auth_LegalDisclaimer.tr()}\n${LocaleKeys.auth_DiveConnectNow.tr()}',
                 textAlign: TextAlign.center,
                 style: AppTextStyles.title24WhiteBold,
               ),

@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:dive_connect/core/app_route/route_names.dart';
 import 'package:dive_connect/core/cache/cache_helper.dart';
+import 'package:dive_connect/core/constants/error_handler.dart';
 import 'package:dive_connect/core/di/dependancy_injection.dart';
 import 'package:dive_connect/core/network/supabase/auth/sign_in_with_google.dart';
 import 'package:dive_connect/core/network/supabase/database/add_data.dart';
@@ -63,8 +64,8 @@ class SignUpCubit extends Cubit<SignUpState> {
         );
       }
     } on Exception catch (e) {
-      log(e.toString());
-      emit(SignUpFailure(errorMessage: e.toString()));
+      log('000000000000000000000${e.toString()}');
+      emit(SignUpFailure(errorMessage: ErrorHandler.getErrorMessage(e)));
     }
   }
 

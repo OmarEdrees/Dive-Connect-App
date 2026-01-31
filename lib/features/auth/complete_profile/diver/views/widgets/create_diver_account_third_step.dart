@@ -4,6 +4,8 @@ import 'package:dive_connect/features/auth/complete_profile/diver/views/widgets/
 import 'package:dive_connect/features/auth/complete_profile/tourist/views/widgets/custom_radio_button_with_title.dart';
 import 'package:dive_connect/features/auth/complete_profile/tourist/views/widgets/step_title.dart';
 import 'package:dive_connect/features/auth/complete_profile/diver/view_model/create_diver_account_cubit.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -19,11 +21,11 @@ class CreateDiverAccountThirdStep extends StatelessWidget {
           spacing: context.screenHeight * 0.005,
           children: [
             StepTitle(
-              title: "Skills & Experience",
+              title: LocaleKeys.auth_Skills.tr(),
               onPressed: () => context.createDiverAccountCubit.previousStep(),
             ),
             Text(
-              "Enter your details to showcase your diving expertise and connect with more clients. 🤿",
+              LocaleKeys.auth_EnterYourDetails.tr(),
               style: AppTextStyles.title16darkBlueColorW500,
               textAlign: TextAlign.center,
             ),
@@ -42,7 +44,7 @@ class CreateDiverAccountThirdStep extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CustomDropDownButton(
-                          title: "Number of Logged Dives (optional)",
+                          title: LocaleKeys.auth_NumberOfLogged.tr(),
                           items: ["0", "1", "2", "3", "4", "5", "other"],
                           value: context.createDiverAccountCubit
                                   .numberOfLoggedDivesController.text.isEmpty
@@ -62,7 +64,7 @@ class CreateDiverAccountThirdStep extends StatelessWidget {
                               ? ""
                               : context.createDiverAccountCubit
                                   .typeOfTripsController.text,
-                          title: "Types of Trips Offered",
+                          title: LocaleKeys.auth_TypesOfTrips.tr(),
                           onChanged: (p0) {
                             context.createDiverAccountCubit
                                 .updateTypeOfTrips(p0.toString());

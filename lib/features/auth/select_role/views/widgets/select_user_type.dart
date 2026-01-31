@@ -31,8 +31,8 @@ class SelectUserType extends StatelessWidget {
               }
               if (state is NoUserSelected) {
                 showCustomDialog(
-                    title: "Note",
-                    description: "Please select user type",
+                    title: LocaleKeys.auth_Note.tr(),
+                    description: LocaleKeys.auth_PleaseSelect.tr(),
                     dialogType: DialogType.warning);
               }
             },
@@ -42,7 +42,7 @@ class SelectUserType extends StatelessWidget {
                   SizedBox(height: context.screenHeight * 0.01),
                   Center(
                     child: Text(
-                      "Welcome Again",
+                      LocaleKeys.auth_WelcomeAgain.tr(),
                       style: AppTextStyles.title24WhiteW500,
                     ),
                   ),

@@ -9,6 +9,8 @@ import 'package:dive_connect/features/auth/complete_profile/diver/views/widgets/
 import 'package:dive_connect/features/auth/complete_profile/diver/views/widgets/phone_number.dart';
 import 'package:dive_connect/features/auth/complete_profile/tourist/views/widgets/step_title.dart';
 import 'package:dive_connect/features/auth/complete_profile/diver/view_model/create_diver_account_cubit.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,11 +26,11 @@ class CreateDiverAccountFristStep extends StatelessWidget {
       spacing: context.screenHeight * 0.005,
       children: [
         StepTitle(
-          title: "Personal Information",
+          title: LocaleKeys.auth_PersonalInformation.tr(),
           onPressed: () => context.createDiverAccountCubit.previousStep(),
         ),
         Text(
-          "Enter your details to showcase your diving expertise and connect with more clients. 🤿",
+          LocaleKeys.auth_EnterYourDetails.tr(),
           style: AppTextStyles.title16darkBlueColorW500,
           textAlign: TextAlign.center,
         ),
@@ -58,25 +60,21 @@ class CreateDiverAccountFristStep extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomTextFormFieldWithTitle(
-                title: "Your Full Name",
-                hintText: "The name",
+                title: LocaleKeys.auth_YourFullName.tr(),
+                hintText: LocaleKeys.auth_TheName.tr(),
                 controller: cubit.fullNameController,
               ),
               CustomPickCountryFormField(
                 onChanged: (p0) {
-                  cubit.nationalityController.text =
-                      p0.name!;
+                  cubit.nationalityController.text = p0.name!;
                 },
               ),
               CustomDatePicker(
                 onChanged: (p0) {
-                  cubit.dateOfBirthController.text =
-                      p0.toString();
+                  cubit.dateOfBirthController.text = p0.toString();
                 },
               ),
-              PhoneNumber(
-                  controller:
-                      cubit.phoneNumberController),
+              PhoneNumber(controller: cubit.phoneNumberController),
               CustomLanguagesSpoken(
                 onSelectionChanged: (p0) {
                   cubit.languagesSpoken = p0;

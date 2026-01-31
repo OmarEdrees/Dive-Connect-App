@@ -10,6 +10,8 @@ import 'package:dive_connect/features/auth/complete_profile/diver/views/widgets/
 import 'package:dive_connect/features/auth/complete_profile/diver/views/widgets/phone_number.dart';
 import 'package:dive_connect/features/auth/complete_profile/tourist/veiw_models/create_tourist_account_cubit.dart';
 import 'package:dive_connect/features/auth/complete_profile/tourist/views/widgets/step_title.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -26,11 +28,11 @@ class CreateTouristAccountFristStep extends StatelessWidget {
       spacing: context.screenHeight * 0.005,
       children: [
         StepTitle(
-          title: "Personal Information",
+          title: LocaleKeys.auth_PersonalInformation.tr(),
           onPressed: () => cubit.previousStep(),
         ),
         Text(
-          "Enter your details to showcase your diving expertise and connect with more clients. 🤿",
+          LocaleKeys.auth_EnterYourDetails.tr(),
           style: AppTextStyles.title16darkBlueColorW500,
           textAlign: TextAlign.center,
         ),
@@ -58,8 +60,8 @@ class CreateTouristAccountFristStep extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomTextFormFieldWithTitle(
-                title: "Your Full Name",
-                hintText: "enter full name",
+                title: LocaleKeys.auth_YourFullName.tr(),
+                hintText: LocaleKeys.auth_enterFullName.tr(),
                 controller: cubit.fullNameController,
               ),
               CustomPickCountryFormField(
@@ -72,7 +74,7 @@ class CreateTouristAccountFristStep extends StatelessWidget {
                   cubit.dateOfBirthController.text = p0.toString();
                 },
                 title: cubit.dateOfBirthController.text.isEmpty
-                    ? "Date of Birth"
+                    ? LocaleKeys.auth_DateOf.tr()
                     : cubit.dateOfBirthController.text,
               ),
               PhoneNumber(controller: cubit.phoneNumberController),

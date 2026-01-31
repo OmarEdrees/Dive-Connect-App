@@ -5,6 +5,8 @@ import 'package:dive_connect/features/auth/complete_profile/tourist/veiw_models/
 
 import 'package:dive_connect/features/auth/complete_profile/tourist/views/widgets/custom_radio_button_with_title.dart';
 import 'package:dive_connect/features/auth/complete_profile/tourist/views/widgets/step_title.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -21,11 +23,11 @@ class CreateTouristAccountSecondStep extends StatelessWidget {
       spacing: context.screenHeight * 0.005,
       children: [
         StepTitle(
-          title: "Personal Information",
+          title: LocaleKeys.auth_PersonalInformation.tr(),
           onPressed: () => cubit.previousStep(),
         ),
         Text(
-          "Enter your details to showcase your diving expertise and connect with more clients. 🤿",
+          LocaleKeys.auth_EnterYourDetails.tr(),
           style: AppTextStyles.title16darkBlueColorW500,
           textAlign: TextAlign.center,
         ),
@@ -42,36 +44,31 @@ class CreateTouristAccountSecondStep extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CustomTextFormFieldWithTitle(
-                    title: "Current Location",
-                    hintText: "Marsa allam",
+                    title: LocaleKeys.auth_CurrentLocation.tr(),
+                    hintText: LocaleKeys.auth_MarsaAllam.tr(),
                     enable: false,
                     controller: cubit.currentLocationController,
                   ),
                   CustomRadioButtonWithTitle(
-                    divingOptions:
-                        cubit.divingPreferredList,
-                    selectedDivingType:
-                        cubit.divingPreferred,
-                    title: "Type of Diving preferrd",
+                    divingOptions: cubit.divingPreferredList,
+                    selectedDivingType: cubit.divingPreferred,
+                    title: LocaleKeys.auth_TypeOfDivingPreferrd.tr(),
                     onChanged: (p0) {
                       cubit.updateTypeOfDivingPreferd(p0!);
                     },
                   ),
                   CustomRadioButtonWithTitle(
-                    divingOptions:
-                        cubit.divingLevelList,
-                    selectedDivingType:
-                        cubit.divingLevel,
-                    title: "Diving Level",
+                    divingOptions: cubit.divingLevelList,
+                    selectedDivingType: cubit.divingLevel,
+                    title: LocaleKeys.auth_DivingLevel.tr(),
                     onChanged: (p0) {
                       cubit.updateDivingLevel(p0!);
                     },
                   ),
                   CustomRadioButtonWithTitle(
                     divingOptions: cubit.haveDivingCertificateList,
-                    selectedDivingType:
-                        cubit.haveDivingCertificate,
-                    title: "Do you have a diving certificate?",
+                    selectedDivingType: cubit.haveDivingCertificate,
+                    title: LocaleKeys.auth_DoYouHave.tr(),
                     onChanged: (p0) {
                       cubit.updateHaveDivingCertificate(p0!);
                     },

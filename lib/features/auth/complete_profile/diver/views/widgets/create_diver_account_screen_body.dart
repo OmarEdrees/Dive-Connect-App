@@ -5,6 +5,8 @@ import 'package:dive_connect/core/utilies/assets/images/app_images.dart';
 import 'package:dive_connect/core/utilies/extensions/app_extensions.dart';
 import 'package:dive_connect/features/auth/complete_profile/diver/views/widgets/custom_diver_stepper.dart';
 import 'package:dive_connect/features/auth/complete_profile/diver/view_model/create_diver_account_cubit.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -29,15 +31,15 @@ class CreateDiverAccountScreenBody extends StatelessWidget {
             listener: (context, state) {
               if (state is BackFromCompleteDiverProfile) {
                 showCustomDialog(
-                  title: "Note",
-                  description: "Are you sure you want to back?",
+                  title: LocaleKeys.auth_Note.tr(),
+                  description: LocaleKeys.auth_AreYouSure.tr(),
                   dialogType: DialogType.question,
                   btnOkOnPress: () => context.pop(),
                 );
               }
               if (state is CreateDiverAccountFailed) {
                 showCustomDialog(
-                  title: "Failure",
+                  title: LocaleKeys.auth_Failure.tr(),
                   description: state.error,
                   dialogType: DialogType.error,
                 );
@@ -45,8 +47,8 @@ class CreateDiverAccountScreenBody extends StatelessWidget {
               if (state is CreateDiverAccountSuccess) {
                 context.pushReplacementNamed(RouteNames.authScreen);
                 showCustomDialog(
-                  title: "Success",
-                  description: "Account created successfully",
+                  title: LocaleKeys.auth_Success.tr(),
+                  description: LocaleKeys.auth_AccountCreated.tr(),
                   dialogType: DialogType.success,
                 );
               }

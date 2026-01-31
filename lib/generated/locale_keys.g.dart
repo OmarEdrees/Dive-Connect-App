@@ -2,7 +2,7 @@
 
 // ignore_for_file: constant_identifier_names
 
-abstract class  LocaleKeys {
+abstract class LocaleKeys {
   static const contact_whatsapp = 'contact_whatsapp';
   static const contact_facebook = 'contact_facebook';
   static const contact_instagram = 'contact_instagram';
@@ -17,7 +17,8 @@ abstract class  LocaleKeys {
   static const faq5_question = 'faq5_question';
   static const faq5_answer = 'faq5_answer';
   static const dialog_success = 'dialog_success';
-  static const dialog_trip_booked_successfully = 'dialog_trip_booked_successfully';
+  static const dialog_trip_booked_successfully =
+      'dialog_trip_booked_successfully';
   static const dialog_failure = 'dialog_failure';
   static const dialog_warning = 'dialog_warning';
   static const dialog_select_date_time = 'dialog_select_date_time';
@@ -42,13 +43,18 @@ abstract class  LocaleKeys {
   static const submit = 'submit';
   static const dialog_hint = 'dialog_hint';
   static const dialog_select_emergency_type = 'dialog_select_emergency_type';
-  static const dialog_emergency_sent_successfully = 'dialog_emergency_sent_successfully';
+  static const dialog_emergency_sent_successfully =
+      'dialog_emergency_sent_successfully';
   static const dialog_error = 'dialog_error';
-  static const dialog_failed_to_send_emergency = 'dialog_failed_to_send_emergency';
+  static const dialog_failed_to_send_emergency =
+      'dialog_failed_to_send_emergency';
   static const dialog_failed_to_get_location = 'dialog_failed_to_get_location';
-  static const dialog_location_services_disabled = 'dialog_location_services_disabled';
-  static const dialog_location_permission_denied = 'dialog_location_permission_denied';
-  static const dialog_location_permission_denied_forever = 'dialog_location_permission_denied_forever';
+  static const dialog_location_services_disabled =
+      'dialog_location_services_disabled';
+  static const dialog_location_permission_denied =
+      'dialog_location_permission_denied';
+  static const dialog_location_permission_denied_forever =
+      'dialog_location_permission_denied_forever';
   static const text_need_help = 'text_need_help';
   static const text_emergency_request = 'text_emergency_request';
   static const option_injury = 'option_injury';
@@ -113,23 +119,33 @@ abstract class  LocaleKeys {
   static const rating_3_stars = 'rating_3_stars';
   static const rating_2_stars = 'rating_2_stars';
   static const rating_1_star = 'rating_1_star';
-  static const about_app_description_paragraph1 = 'about_app_description_paragraph1';
-  static const about_app_description_paragraph2 = 'about_app_description_paragraph2';
-  static const about_app_description_paragraph3 = 'about_app_description_paragraph3';
+  static const about_app_description_paragraph1 =
+      'about_app_description_paragraph1';
+  static const about_app_description_paragraph2 =
+      'about_app_description_paragraph2';
+  static const about_app_description_paragraph3 =
+      'about_app_description_paragraph3';
   static const privacy_policy_title = 'privacy_policy_title';
   static const privacy_policy_intro = 'privacy_policy_intro';
-  static const privacy_policy_information_collection = 'privacy_policy_information_collection';
+  static const privacy_policy_information_collection =
+      'privacy_policy_information_collection';
   static const privacy_policy_usage_of_data = 'privacy_policy_usage_of_data';
   static const privacy_policy_security = 'privacy_policy_security';
   static const privacy_policy_your_rights = 'privacy_policy_your_rights';
   static const privacy_policy_agreement = 'privacy_policy_agreement';
   static const terms_conditions_intro = 'terms_conditions_intro';
-  static const terms_conditions_use_of_services = 'terms_conditions_use_of_services';
-  static const terms_conditions_user_responsibilities = 'terms_conditions_user_responsibilities';
-  static const terms_conditions_prohibited_activities = 'terms_conditions_prohibited_activities';
-  static const terms_conditions_intellectual_property = 'terms_conditions_intellectual_property';
-  static const terms_conditions_limitation_of_liability = 'terms_conditions_limitation_of_liability';
-  static const terms_conditions_changes_to_terms = 'terms_conditions_changes_to_terms';
+  static const terms_conditions_use_of_services =
+      'terms_conditions_use_of_services';
+  static const terms_conditions_user_responsibilities =
+      'terms_conditions_user_responsibilities';
+  static const terms_conditions_prohibited_activities =
+      'terms_conditions_prohibited_activities';
+  static const terms_conditions_intellectual_property =
+      'terms_conditions_intellectual_property';
+  static const terms_conditions_limitation_of_liability =
+      'terms_conditions_limitation_of_liability';
+  static const terms_conditions_changes_to_terms =
+      'terms_conditions_changes_to_terms';
   static const terms_conditions_contact = 'terms_conditions_contact';
   static const terms_conditions_closing = 'terms_conditions_closing';
   static const welcome = 'welcome';
@@ -160,13 +176,15 @@ abstract class  LocaleKeys {
   static const email_already_registered = 'email_already_registered';
   static const check_connection = 'check_connection';
   static const operation_error = 'operation_error';
-  static const emergency_assistance_requested = 'emergency_assistance_requested';
+  static const emergency_assistance_requested =
+      'emergency_assistance_requested';
   static const tourist_emergency = 'tourist_emergency';
   static const trip_added_successfully = 'trip_added_successfully';
   static const diver_about_description = 'diver_about_description';
   static const view_all = 'view_all';
   static const payment_method_paypal_title = 'payment_method_paypal_title';
-  static const payment_method_paypal_subtitle = 'payment_method_paypal_subtitle';
+  static const payment_method_paypal_subtitle =
+      'payment_method_paypal_subtitle';
   static const payment_method_card_title = 'payment_method_card_title';
   static const payment_method_card_subtitle = 'payment_method_card_subtitle';
   static const language_english = 'language_english';
@@ -200,5 +218,148 @@ abstract class  LocaleKeys {
   static const diving_insurance = 'diving_insurance';
   static const start = 'start';
   static const end = 'end';
-
+  static const auth_PhoneNumber = 'auth.PhoneNumber';
+  static const auth_NewPassword = 'auth.NewPassword';
+  static const auth_ConfirmNewPassword = 'auth.ConfirmNewPassword';
+  static const auth_Success = 'auth.Success';
+  static const auth_PasswordChangedSuccessfully =
+      'auth.PasswordChangedSuccessfully';
+  static const auth_Failure = 'auth.Failure';
+  static const auth_Warning = 'auth.Warning';
+  static const auth_PasswordsDo = 'auth.PasswordsDo';
+  static const auth_ChangePassword = 'auth.ChangePassword';
+  static const auth_OptionalAdditionalDetails =
+      'auth.OptionalAdditionalDetails';
+  static const auth_EnterYourDetails = 'auth.EnterYourDetails';
+  static const auth_WriteAshortSummary = 'auth.WriteAshortSummary';
+  static const auth_DiverWithExperience = 'auth.DiverWithExperience';
+  static const auth_Affiliated = 'auth.Affiliated';
+  static const auth_theName = 'auth.theName';
+  static const auth_Ability = 'auth.Ability';
+  static const auth_PersonalInformation = 'auth.PersonalInformation';
+  static const auth_YourFullName = 'auth.YourFullName';
+  static const auth_TheName = 'auth.TheName';
+  static const auth_Note = 'auth.Note';
+  static const auth_AreYouSure = 'auth.AreYouSure';
+  static const auth_AccountCreated = 'auth.AccountCreated';
+  static const auth_Verification = 'auth.Verification';
+  static const auth_CDWSDiving = 'auth.CDWSDiving';
+  static const auth_ExpirtyDate = 'auth.ExpirtyDate';
+  static const auth_ValidCDWS = 'auth.ValidCDWS';
+  static const auth_YearsOfDiving = 'auth.YearsOfDiving';
+  static const auth_DivingLocations = 'auth.DivingLocations';
+  static const auth_ProfessionalDiving = 'auth.ProfessionalDiving';
+  static const auth_Skills = 'auth.Skills';
+  static const auth_NumberOfLogged = 'auth.NumberOfLogged';
+  static const auth_TypesOfTrips = 'auth.TypesOfTrips';
+  static const auth_DateOfBirth = 'auth.DateOfBirth';
+  static const auth_Step = 'auth.Step';
+  static const auth_SelectYourRole = 'auth.SelectYourRole';
+  static const auth_LanguagesSpoken = 'auth.LanguagesSpoken';
+  static const auth_SelectLanguages = 'auth.SelectLanguages';
+  static const auth_ChooseLanguages = 'auth.ChooseLanguages';
+  static const auth_Nationality = 'auth.Nationality';
+  static const auth_EnterCountry = 'auth.EnterCountry';
+  static const auth_enterFullName = 'auth.enterFullName';
+  static const auth_DateOf = 'auth.DateOf';
+  static const auth_CurrentLocation = 'auth.CurrentLocation';
+  static const auth_MarsaAllam = 'auth.MarsaAllam';
+  static const auth_TypeOfDivingPreferrd = 'auth.TypeOfDivingPreferrd';
+  static const auth_DivingLevel = 'auth.DivingLevel';
+  static const auth_DoYouHave = 'auth.DoYouHave';
+  static const auth_SafetyInformation = 'auth.SafetyInformation';
+  static const auth_AnyHealth = 'auth.AnyHealth';
+  static const auth_tellUs = 'auth.tellUs';
+  static const auth_PreferredContact = 'auth.PreferredContact';
+  static const auth_divingInsurance = 'auth.divingInsurance';
+  static const auth_Accept = 'auth.Accept';
+  static const auth_LegalDisclaimer = 'auth.LegalDisclaimer';
+  static const auth_DiveConnectNow = 'auth.DiveConnectNow';
+  static const auth_Disclaimer = 'auth.Disclaimer';
+  static const auth_WeWill = 'auth.WeWill';
+  static const auth_DidnReceive = 'auth.DidnReceive';
+  static const auth_Sending = 'auth.Sending';
+  static const auth_ResendIn = 'auth.ResendIn';
+  static const auth_Resend = 'auth.Resend';
+  static const auth_OtpVerified = 'auth.OtpVerified';
+  static const auth_CheckYourEmail = 'auth.CheckYourEmail';
+  static const auth_EnterVerification = 'auth.EnterVerification';
+  static const auth_digitCode = 'auth.digitCode';
+  static const auth_VerificationSuccessful = 'auth.VerificationSuccessful';
+  static const auth_PleaseSelect = 'auth.PleaseSelect';
+  static const auth_WelcomeAgain = 'auth.WelcomeAgain';
+  static const auth = 'auth';
+  static const diver_TripAdded = 'diver.TripAdded';
+  static const diver_Error = 'diver.Error';
+  static const diver_Warning = 'diver.Warning';
+  static const diver_PleaseEnable = 'diver.PleaseEnable';
+  static const diver_TripDetails = 'diver.TripDetails';
+  static const diver_Location = 'diver.Location';
+  static const diver_AddTrip = 'diver.AddTrip';
+  static const diver_AddTripImage = 'diver.AddTripImage';
+  static const diver_TripLocation = 'diver.TripLocation';
+  static const diver_TripName = 'diver.TripName';
+  static const diver_PleaseEnter = 'diver.PleaseEnter';
+  static const diver_Description = 'diver.Description';
+  static const diver_PleaseDescription = 'diver.PleaseDescription';
+  static const diver_Price = 'diver.Price';
+  static const diver_enterPrice = 'diver.enterPrice';
+  static const diver_InvalidPrice = 'diver.InvalidPrice';
+  static const diver_Lectures = 'diver.Lectures';
+  static const diver_AllLevels = 'diver.AllLevels';
+  static const diver_CourseDescription = 'diver.CourseDescription';
+  static const diver_Requirements = 'diver.Requirements';
+  static const diver_What = 'diver.What';
+  static const diver_Materials = 'diver.Materials';
+  static const diver_Videos = 'diver.Videos';
+  static const diver_NoMaterials = 'diver.NoMaterials';
+  static const diver_NoVideos = 'diver.NoVideos';
+  static const diver_EnrollNow = 'diver.EnrollNow';
+  static const diver_Free = 'diver.Free';
+  static const diver_AddNewMaterial = 'diver.AddNewMaterial';
+  static const diver_AddLink = 'diver.AddLink';
+  static const diver_PasteURL = 'diver.PasteURL';
+  static const diver_UploadPDF = 'diver.UploadPDF';
+  static const diver_SelectPDF = 'diver.SelectPDF';
+  static const diver_ChoosePDF = 'diver.ChoosePDF';
+  static const diver_MaterialAdded = 'diver.MaterialAdded';
+  static const diver_SaveMaterial = 'diver.SaveMaterial';
+  static const diver_EnterMaterialURL = 'diver.EnterMaterialURL';
+  static const diver_Selected = 'diver.Selected';
+  static const diver_AddNewVideo = 'diver.AddNewVideo';
+  static const diver_PasteVideo = 'diver.PasteVideo';
+  static const diver_UploadVideo = 'diver.UploadVideo';
+  static const diver_SelectVideo = 'diver.SelectVideo';
+  static const diver_ChooseVideo = 'diver.ChooseVideo';
+  static const diver_VideoAdded = 'diver.VideoAdded';
+  static const diver_SaveVideo = 'diver.SaveVideo';
+  static const diver_EnterVideoURL = 'diver.EnterVideoURL';
+  static const diver_CourseContent = 'diver.CourseContent';
+  static const diver_DiveCourses = 'diver.DiveCourses';
+  static const diver_Overview = 'diver.Overview';
+  static const diver_Content = 'diver.Content';
+  static const diver_Hours = 'diver.Hours';
+  static const diver_Divers = 'diver.Divers';
+  static const diver_Instructors = 'diver.Instructors';
+  static const diver_LecturersInAcademy = 'diver.LecturersInAcademy';
+  static const diver_Sections = 'diver.Sections';
+  static const diver_AddCourses = 'diver.AddCourses';
+  static const diver_lectures = 'diver.lectures';
+  static const diver_FREE = 'diver.FREE';
+  static const diver_Level = 'diver.Level';
+  static const diver_Category = 'diver.Category';
+  static const diver_View = 'diver.View';
+  static const diver_Courses = 'diver.Courses';
+  static const diver_SearchCourses = 'diver.SearchCourses';
+  static const diver_Please = 'diver.Please';
+  static const diver_WaitingFor = 'diver.WaitingFor';
+  static const diver_YourAccount = 'diver.YourAccount';
+  static const diver_Logout = 'diver.Logout';
+  static const diver_PickLocation = 'diver.PickLocation';
+  static const diver_RequestUpdated = 'diver.RequestUpdated';
+  static const diver_ErrorLoadingTrips = 'diver.ErrorLoadingTrips';
+  static const diver_MyDiveTrips = 'diver.MyDiveTrips';
+  static const diver_tripsAvailable = 'diver.tripsAvailable';
+  static const diver_ViewDetails = 'diver.ViewDetails';
+  static const diver = 'diver';
 }

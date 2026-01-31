@@ -3,6 +3,7 @@ import 'package:dive_connect/core/utilies/colors/app_colors.dart';
 import 'package:dive_connect/core/utilies/extensions/app_extensions.dart';
 import 'package:dive_connect/features/auth/complete_profile/tourist/veiw_models/create_tourist_account_cubit.dart';
 import 'package:dive_connect/features/auth/complete_profile/tourist/views/widgets/custom_time_line_tile.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -23,15 +24,15 @@ class CustomTouristStepper extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             CustomTouristTimeLineTile(
-              title: "Step 1",
+              title: "${LocaleKeys.auth_Step} 1",
               isDone: context.createTouristAccountCubit.step >= 0,
             ),
             CustomTouristTimeLineTile(
-              title: "Step 2",
+              title: "${LocaleKeys.auth_Step} 2",
               isDone: context.createTouristAccountCubit.step >= 1,
             ),
             CustomTouristTimeLineTile(
-              title: "Step 3",
+              title: "${LocaleKeys.auth_Step} 3",
               isEnd: true,
               isDone: context.createTouristAccountCubit.step >= 2,
             ),

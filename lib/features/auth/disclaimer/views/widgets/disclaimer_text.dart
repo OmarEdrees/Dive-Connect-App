@@ -1,5 +1,7 @@
 import 'package:dive_connect/core/utilies/sizes/sized_config.dart';
 import 'package:dive_connect/core/utilies/styles/app_text_styles.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class DisclaimerText extends StatelessWidget {
@@ -27,12 +29,7 @@ class DisclaimerText extends StatelessWidget {
         ],
       ),
       child: Text(
-        'Disclaimer\n\n'
-        'DiveConnectNow is an independent digital platform designed to connect tourists with freelance diving professionals and certified dive centers.\n\n'
-        'We do not operate as a dive center, nor are we affiliated with any specific diving company, including The Dive Connection or any similar entities.\n\n'
-        'All diving services are provided directly by the listed professionals or centers, who are solely responsible for the quality and safety of their services.\n\n'
-        'DiveConnectNow assumes no liability for service execution, equipment quality, or incidents arising during the diving activities.\n\n'
-        'Use of this platform implies acceptance of these terms. We encourage users to verify the credentials of providers and exercise their own discretion when booking.',
+        LocaleKeys.auth_Disclaimer.tr(),
         style: AppTextStyles.title16WhiteH16,
         textAlign: TextAlign.justify,
       ),

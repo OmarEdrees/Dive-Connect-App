@@ -20,7 +20,8 @@ Future<void> main() async {
   );
   await Supabase.initialize(
     url: 'https://diougywgfmfzlzybczbh.supabase.co',
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpb3VneXdnZm1memx6eWJjemJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQwNTgwMTcsImV4cCI6MjA3OTYzNDAxN30.l6M3BY7UgNzU4LrcgZIoTu6Vzc_Wkn-1yV96OoGfTwg',
+    anonKey:
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpb3VneXdnZm1memx6eWJjemJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQwNTgwMTcsImV4cCI6MjA3OTYzNDAxN30.l6M3BY7UgNzU4LrcgZIoTu6Vzc_Wkn-1yV96OoGfTwg',
   );
 
   await setupDI();
