@@ -3,6 +3,8 @@ import 'package:dive_connect/core/utilies/sizes/sized_config.dart';
 import 'package:dive_connect/core/utilies/styles/app_text_styles.dart';
 import 'package:dive_connect/features/diver/course_details/views/screens/course_details_screen.dart';
 import 'package:dive_connect/features/diver/courses/models/course_model.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class CourseCard extends StatelessWidget {
@@ -20,10 +22,11 @@ class CourseCard extends StatelessWidget {
     final tagPaddingH = SizeConfig.width * 0.03;
 
     return GestureDetector(
-      onTap: () => Navigator.push(context, MaterialPageRoute(
-        builder: (context) => CourseDetailScreen(course: course),
-      )),
-
+      onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => CourseDetailScreen(course: course),
+          )),
       child: Container(
         margin: EdgeInsets.symmetric(vertical: SizeConfig.height * 0.012),
         decoration: BoxDecoration(
@@ -37,7 +40,6 @@ class CourseCard extends StatelessWidget {
             )
           ],
         ),
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -102,38 +104,40 @@ class CourseCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.title18WhiteW500,
                   ),
-
                   SizedBox(height: SizeConfig.height * 0.01),
-
                   Row(
                     children: [
                       Icon(Icons.timer, color: Colors.white70, size: iconSize),
                       SizedBox(width: SizeConfig.width * 0.015),
                       Text(
-                        "${course.duration ?? "0"} hour",
-                        style: TextStyle(color: Colors.white70, fontSize: SizeConfig.width * 0.034),
+                        "${course.duration ?? "0"} ${LocaleKeys.diver_Hours.tr()}",
+                        style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: SizeConfig.width * 0.034),
                       ),
-
                       const Spacer(),
-
                       Icon(Icons.layers, color: Colors.white70, size: iconSize),
                       SizedBox(width: SizeConfig.width * 0.015),
                       Text(
-                        "${course.lecturesCount} lectures",
-                        style: TextStyle(color: Colors.white70, fontSize: SizeConfig.width * 0.034),
+                        "${course.lecturesCount} ${LocaleKeys.diver_lectures.tr()}",
+                        style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: SizeConfig.width * 0.034),
                       ),
                     ],
                   ),
-
                   if (course.level != null) ...[
                     SizedBox(height: SizeConfig.height * 0.015),
                     Row(
                       children: [
-                        Icon(Icons.auto_graph, color: Colors.white70, size: iconSize),
+                        Icon(Icons.auto_graph,
+                            color: Colors.white70, size: iconSize),
                         SizedBox(width: SizeConfig.width * 0.015),
                         Text(
                           course.level!,
-                          style: TextStyle(color: Colors.white70, fontSize: SizeConfig.width * 0.034),
+                          style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: SizeConfig.width * 0.034),
                         ),
                       ],
                     ),
@@ -148,7 +152,8 @@ class CourseCard extends StatelessWidget {
   }
 
   // -------------------------------- PRICE TAG WITHOUT DISCOUNT -------------------------------
-  Widget _buildPriceTag(CourseModel course, double hPad, double vPad, double radius) {
+  Widget _buildPriceTag(
+      CourseModel course, double hPad, double vPad, double radius) {
     if (course.isFree) {
       return Container(
         padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
@@ -157,7 +162,7 @@ class CourseCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius * 0.6),
         ),
         child: Text(
-          "FREE",
+          LocaleKeys.diver_FREE.tr(),
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,

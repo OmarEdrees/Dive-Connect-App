@@ -25,8 +25,8 @@ class ReviewsList extends StatelessWidget {
                 enabled: true,
                 child: ListTile(
                   leading: const CircleAvatar(),
-                  title: Text("Review placeholder"),
-                  subtitle: Text("Loading...".tr()),
+                  title: Text(LocaleKeys.tourist_ReviewPlaceholder.tr()),
+                  subtitle: Text(LocaleKeys.tourist_Loading.tr()),
                   trailing: Text(LocaleKeys.underwater_journey.tr()),
                 ),
               ),
@@ -68,22 +68,20 @@ class ReviewsList extends StatelessWidget {
         }
 
         return SliverPadding(
-          padding:EdgeInsets.only(
-            top: SizeConfig.height *0.01
-          ) ,
+          padding: EdgeInsets.only(top: SizeConfig.height * 0.01),
           sliver: SliverList(
             delegate: SliverChildBuilderDelegate(
               (context, index) {
                 final review = cubit.reviews[index];
-          
+
                 // استخراج اسم أول حرف إذا كان موجودًا
                 final String userInitial = review.user?.name.isNotEmpty == true
                     ? review.user!.name[0].toUpperCase()
                     : '?';
-          
+
                 // صورة المستخدم أو fallback
                 final bool hasImage = review.user?.image.isNotEmpty == true;
-          
+
                 return ListTile(
                   shape: RoundedRectangleBorder(),
                   contentPadding:
@@ -116,7 +114,8 @@ class ReviewsList extends StatelessWidget {
                   ),
                   trailing: TranslateTextWidget(
                     text: review.createdAt != null
-                        ? timeago.format(review.createdAt, locale: context.locale.languageCode)
+                        ? timeago.format(review.createdAt,
+                            locale: context.locale.languageCode)
                         : LocaleKeys.underwater_journey.tr(),
                     style: AppTextStyles.title12White300,
                   ),

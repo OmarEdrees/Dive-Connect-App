@@ -7,6 +7,8 @@ import 'package:dive_connect/features/diver/courses/views/widgets/courses_grid_v
 import 'package:dive_connect/features/diver/courses/views/widgets/custom_header.dart';
 import 'package:dive_connect/features/diver/courses/views/widgets/glass_text_field.dart';
 import 'package:dive_connect/features/tourist/home/views/widgets/custom_background.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,7 +29,7 @@ class CoursesScreenBody extends StatelessWidget {
           ),
           child: Column(
             children: [
-              CustomHeader(title: "Courses"),
+              CustomHeader(title: LocaleKeys.diver_Courses.tr()),
               SizedBox(height: SizeConfig.height * 0.02),
               SearchAndFilterCourses(),
               SizedBox(height: SizeConfig.height * 0.01),
@@ -52,7 +54,7 @@ class SearchAndFilterCourses extends StatelessWidget {
       children: [
         Expanded(
           child: GlassTextField(
-            hint: "Search Courses...",
+            hint: LocaleKeys.diver_SearchCourses.tr(),
             icon: CupertinoIcons.search,
             onChanged: (value) {
               log(value);

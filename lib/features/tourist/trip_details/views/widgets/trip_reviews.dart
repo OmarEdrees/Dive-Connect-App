@@ -57,7 +57,9 @@ class TripReviews extends StatelessWidget {
                             context.pop();
                             showCustomDialog(
                               title: LocaleKeys.success.tr(),
-                              description: "Review Aded Successfully",
+                              description: LocaleKeys
+                                  .tourist_ReviewAdedSuccessfully
+                                  .tr(),
                               dialogType: DialogType.success,
                             );
                           }

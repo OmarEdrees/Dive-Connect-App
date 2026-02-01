@@ -1,6 +1,8 @@
 import 'package:dive_connect/core/components/custom_icon_button.dart';
 import 'package:dive_connect/core/components/custom_text_form_field.dart';
 import 'package:dive_connect/core/utilies/sizes/sized_config.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class SendMessage extends StatelessWidget {
@@ -27,7 +29,7 @@ class SendMessage extends StatelessWidget {
             child: CustomTextFormField(
               fillColor: Colors.black12,
               controller: controller,
-              hintText: "Enter your message",
+              hintText: LocaleKeys.tourist_EnterYourMessage.tr(),
               suffixIcon: SizedBox(
                 height: SizeConfig.height * 0.04,
                 width: SizeConfig.width * 0.1,

@@ -12,6 +12,8 @@ import 'package:dive_connect/features/diver/add_trip/views/widgets/image_picker_
 import 'package:dive_connect/features/diver/add_trip/views/widgets/location_section.dart';
 import 'package:dive_connect/features/diver/add_trip/views/widgets/section_header.dart';
 import 'package:dive_connect/features/diver/add_trip/views/widgets/trip_details_section.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -35,22 +37,22 @@ class AddTripScreenBody extends StatelessWidget {
           if (state is AddTripSuccess) {
             context.pop();
             showCustomDialog(
-              title: "Success",
-              description: "Trip added successfully",
+              title: LocaleKeys.auth_Success.tr(),
+              description: LocaleKeys.diver_TripAdded.tr(),
               dialogType: DialogType.success,
             );
           }
           if (state is AddTripFailure) {
             showCustomDialog(
-              title: "Error",
+              title: LocaleKeys.diver_Error.tr(),
               description: state.errorMessage,
               dialogType: DialogType.error,
             );
           }
           if (state is EnableLocation) {
             showCustomDialog(
-              title: "Warning",
-              description: "Please enable location permission to add trip",
+              title: LocaleKeys.diver_Warning.tr(),
+              description: LocaleKeys.diver_PleaseEnable.tr(),
               dialogType: DialogType.warning,
             );
           }
@@ -76,14 +78,14 @@ class AddTripScreenBody extends StatelessWidget {
                           },
                         ),
                         SizedBox(height: SizeConfig.height * 0.03),
-                        SectionHeader(title: 'Trip Details'),
+                        SectionHeader(title: LocaleKeys.diver_TripDetails.tr()),
                         TripDetailsSection(
                           descriptionController: cubit.descriptionController,
                           nameController: cubit.tripNameController,
                           priceController: cubit.priceController,
                         ),
                         SizedBox(height: SizeConfig.height * 0.03),
-                        SectionHeader(title: 'Location'),
+                        SectionHeader(title: LocaleKeys.diver_Location.tr()),
                         LocationSection(
                           tripLocationController: cubit.tripLocationController,
                         ),
@@ -102,7 +104,7 @@ class AddTripScreenBody extends StatelessWidget {
                     return state is AddTripLoading
                         ? CustomCircularProgressIndicator()
                         : CustomElevatedButton(
-                            name: 'Add Trip',
+                            name: LocaleKeys.diver_AddTrip.tr(),
                             textStyle: AppTextStyles.title22WhiteW500,
                             backgroundColor:
                                 AppColors.primaryColor.withOpacity(0.7),

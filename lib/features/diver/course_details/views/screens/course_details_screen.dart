@@ -3,10 +3,12 @@ import 'package:dive_connect/core/utilies/colors/app_colors.dart';
 import 'package:dive_connect/core/utilies/styles/app_text_styles.dart';
 import 'package:dive_connect/features/diver/courses/models/course_model.dart';
 import 'package:dive_connect/features/tourist/home/views/widgets/custom_background.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class CourseDetailScreen extends StatefulWidget {
-  final CourseModel course ;
+  final CourseModel course;
   // الألوان النهائية الفخمة والهادية
   static const Color bg = Color(0xff0788B8);
   static const Color textPrimary = Colors.white;
@@ -21,7 +23,8 @@ class CourseDetailScreen extends StatefulWidget {
   State<CourseDetailScreen> createState() => _CourseDetailScreenState();
 }
 
-class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTickerProviderStateMixin {
+class _CourseDetailScreenState extends State<CourseDetailScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
@@ -54,8 +57,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                   backgroundColor: AppColors.thirdColor,
                   automaticallyImplyLeading: false,
                   flexibleSpace: FlexibleSpaceBar(
-                    titlePadding:
-                        EdgeInsets.only(left: sw * 0.05, right: sw * 0.05, bottom: sh * 0.0125),
+                    titlePadding: EdgeInsets.only(
+                        left: sw * 0.05, right: sw * 0.05, bottom: sh * 0.0125),
                     title: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -67,7 +70,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                               color: CourseDetailScreen.glassBg,
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.arrow_back, color: Colors.white, size: 24),
+                            child: const Icon(Icons.arrow_back,
+                                color: Colors.white, size: 24),
                           ),
                         ),
                         Expanded(
@@ -124,7 +128,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                 ),
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: EdgeInsets.fromLTRB(sw * 0.055, sh * 0.0375, sw * 0.055, sh * 0.05),
+                    padding: EdgeInsets.fromLTRB(
+                        sw * 0.055, sh * 0.0375, sw * 0.055, sh * 0.05),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -137,37 +142,58 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                         Row(
                           children: [
                             Expanded(
-                                child: _miniInfo(Icons.play_circle_outlined,
-                                    "${widget.course.lecturesCount} Lectures", sw, sh)),
+                                child: _miniInfo(
+                                    Icons.play_circle_outlined,
+                                    "${widget.course.lecturesCount} ${LocaleKeys.diver_Lectures.tr()}",
+                                    sw,
+                                    sh)),
+                            SizedBox(width: sw * 0.035),
+                            Expanded(
+                                child: _miniInfo(Icons.access_time,
+                                    widget.course.duration ?? "-", sw, sh)),
                             SizedBox(width: sw * 0.035),
                             Expanded(
                                 child: _miniInfo(
-                                    Icons.access_time, widget.course.duration ?? "-", sw, sh)),
-                            SizedBox(width: sw * 0.035),
-                            Expanded(
-                                child: _miniInfo(Icons.bar_chart,
-                                    widget.course.level ?? "All Levels", sw, sh)),
+                                    Icons.bar_chart,
+                                    widget.course.level ??
+                                        LocaleKeys.diver_AllLevels.tr(),
+                                    sw,
+                                    sh)),
                           ],
                         ),
 
                         SizedBox(height: sh * 0.02),
 
                         // وصف الكورس
-                        _section(sw, sh, "Course Description", widget.course.description),
+                        _section(
+                            sw,
+                            sh,
+                            LocaleKeys.diver_CourseDescription.tr(),
+                            widget.course.description),
 
                         SizedBox(height: sh * 0.015),
 
                         // المتطلبات
                         if (widget.course.requirements.isNotEmpty)
-                          _sectionWithList(sw, sh, "Requirements", widget.course.requirements,
-                              Icons.check_circle, Colors.greenAccent.shade400),
+                          _sectionWithList(
+                              sw,
+                              sh,
+                              LocaleKeys.diver_Requirements.tr(),
+                              widget.course.requirements,
+                              Icons.check_circle,
+                              Colors.greenAccent.shade400),
 
                         SizedBox(height: sh * 0.015),
 
                         // ما ستتعلمه
                         if (widget.course.outcomes.isNotEmpty)
-                          _sectionWithList(sw, sh, "What you'll learn", widget.course.outcomes,
-                              Icons.lightbulb, CourseDetailScreen.accent),
+                          _sectionWithList(
+                              sw,
+                              sh,
+                              LocaleKeys.diver_What.tr(),
+                              widget.course.outcomes,
+                              Icons.lightbulb,
+                              CourseDetailScreen.accent),
 
                         SizedBox(height: sh * 0.025),
 
@@ -225,7 +251,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                           decoration: BoxDecoration(
                             color: CourseDetailScreen.glassBg,
                             borderRadius: BorderRadius.circular(sw * 0.045),
-                            border: Border.all(color: CourseDetailScreen.glassBorder, width: 1.8),
+                            border: Border.all(
+                                color: CourseDetailScreen.glassBorder,
+                                width: 1.8),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withOpacity(0.2),
@@ -238,7 +266,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                             children: [
                               Container(
                                 decoration: BoxDecoration(
-                                  color: CourseDetailScreen.glassBg.withOpacity(0.4),
+                                  color: CourseDetailScreen.glassBg
+                                      .withOpacity(0.4),
                                   borderRadius: BorderRadius.only(
                                     topLeft: Radius.circular(sw * 0.045),
                                     topRight: Radius.circular(sw * 0.045),
@@ -247,7 +276,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                                 child: TabBar(
                                   controller: _tabController,
                                   labelColor: CourseDetailScreen.textPrimary,
-                                  unselectedLabelColor: CourseDetailScreen.textSecondary,
+                                  unselectedLabelColor:
+                                      CourseDetailScreen.textSecondary,
                                   indicatorColor: CourseDetailScreen.accent,
                                   indicatorWeight: 4,
                                   labelStyle: const TextStyle(
@@ -255,14 +285,15 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                                     fontSize: 17,
                                   ),
                                   dividerColor: Colors.transparent,
-                                  tabs: const [
-                                    Tab(text: "Materials"),
-                                    Tab(text: "Videos"),
+                                  tabs: [
+                                    Tab(text: LocaleKeys.diver_Materials.tr()),
+                                    Tab(text: LocaleKeys.diver_Videos.tr()),
                                   ],
                                 ),
                               ),
                               SizedBox(
-                                height: sh * 0.3, // Adjustable height for content
+                                height:
+                                    sh * 0.3, // Adjustable height for content
                                 child: TabBarView(
                                   controller: _tabController,
                                   children: [
@@ -270,7 +301,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                                     _buildListView(
                                       sw,
                                       sh,
-                                      "No materials added yet.",
+                                      LocaleKeys.diver_NoMaterials.tr(),
                                       Icons.description,
                                       CourseDetailScreen.accent,
                                     ),
@@ -278,7 +309,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                                     _buildListView(
                                       sw,
                                       sh,
-                                      "No videos added yet.",
+                                      LocaleKeys.diver_NoVideos.tr(),
                                       Icons.video_library,
                                       CourseDetailScreen.accent,
                                     ),
@@ -290,9 +321,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                         ),
                         SizedBox(height: sh * 0.02),
                         CustomElevatedButton(
-                          name: "Enroll Now",
+                          name: LocaleKeys.diver_EnrollNow.tr(),
                           textStyle: AppTextStyles.title20WhiteW500,
-                          onPressed: () {} ,
+                          onPressed: () {},
                           backgroundColor: AppColors.thirdColor,
                         ),
                       ],
@@ -325,7 +356,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
     );
   }
 
-  Widget _buildListView(double sw, double sh, String emptyText, IconData icon, Color iconColor) {
+  Widget _buildListView(
+      double sw, double sh, String emptyText, IconData icon, Color iconColor) {
     return ListView.builder(
       padding: EdgeInsets.all(sw * 0.02),
       itemCount: 1, // Placeholder for empty state
@@ -336,7 +368,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
           decoration: BoxDecoration(
             color: CourseDetailScreen.glassBg.withOpacity(0.6),
             borderRadius: BorderRadius.circular(sw * 0.03),
-            border: Border.all(color: CourseDetailScreen.glassBorder.withOpacity(0.6)),
+            border: Border.all(
+                color: CourseDetailScreen.glassBorder.withOpacity(0.6)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.08),
@@ -377,7 +410,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
       return Center(
         child: Chip(
           backgroundColor: Colors.green,
-          label: const Text(" 100% Free ",
+          label: Text(" 100% ${LocaleKeys.diver_Free.tr()} ",
               style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -395,7 +428,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
           Text(
             widget.course.price!.toStringAsFixed(0),
             style: const TextStyle(
-                fontSize: 38, fontWeight: FontWeight.w800, color: CourseDetailScreen.textPrimary),
+                fontSize: 38,
+                fontWeight: FontWeight.w800,
+                color: CourseDetailScreen.textPrimary),
           ),
           Text(" EGP",
               style: TextStyle(
@@ -444,7 +479,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
       children: [
         Text(title,
             style: const TextStyle(
-                fontSize: 21, fontWeight: FontWeight.w700, color: CourseDetailScreen.textPrimary)),
+                fontSize: 21,
+                fontWeight: FontWeight.w700,
+                color: CourseDetailScreen.textPrimary)),
         SizedBox(height: sh * 0.0125),
         Container(
           width: double.infinity,
@@ -452,7 +489,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
           decoration: BoxDecoration(
             color: CourseDetailScreen.glassBg,
             borderRadius: BorderRadius.circular(sw * 0.045),
-            border: Border.all(color: CourseDetailScreen.glassBorder, width: 1.5),
+            border:
+                Border.all(color: CourseDetailScreen.glassBorder, width: 1.5),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.12),
@@ -463,28 +501,33 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
           ),
           child: Text(content,
               style: const TextStyle(
-                  fontSize: 15.5, height: 1.7, color: CourseDetailScreen.textSecondary)),
+                  fontSize: 15.5,
+                  height: 1.7,
+                  color: CourseDetailScreen.textSecondary)),
         ),
       ],
     );
   }
 
-  Widget _sectionWithList(
-      double sw, double sh,
-      String title, List<String> items, IconData icon, Color iconColor) {
+  Widget _sectionWithList(double sw, double sh, String title,
+      List<String> items, IconData icon, Color iconColor) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(title,
             style: const TextStyle(
-                fontSize: 21, fontWeight: FontWeight.w700, color: CourseDetailScreen.textPrimary)),
+                fontSize: 21,
+                fontWeight: FontWeight.w700,
+                color: CourseDetailScreen.textPrimary)),
         SizedBox(height: sh * 0.015),
         Container(
-          padding: EdgeInsets.fromLTRB(sw * 0.05, sh * 0.025, sw * 0.05, sh * 0.0125),
+          padding: EdgeInsets.fromLTRB(
+              sw * 0.05, sh * 0.025, sw * 0.05, sh * 0.0125),
           decoration: BoxDecoration(
             color: CourseDetailScreen.glassBg,
             borderRadius: BorderRadius.circular(sw * 0.045),
-            border: Border.all(color: CourseDetailScreen.glassBorder, width: 1.5),
+            border:
+                Border.all(color: CourseDetailScreen.glassBorder, width: 1.5),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.12),
@@ -505,7 +548,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> with SingleTick
                               color: iconColor.withOpacity(0.25),
                               shape: BoxShape.circle,
                             ),
-                            child: Icon(icon, color: iconColor, size: sw * 0.065),
+                            child:
+                                Icon(icon, color: iconColor, size: sw * 0.065),
                           ),
                           SizedBox(width: sw * 0.035),
                           Expanded(
@@ -573,9 +617,9 @@ class _AddMaterialBottomSheetState extends State<AddMaterialBottomSheet> {
               ),
             ),
             SizedBox(height: sh * 0.03),
-            const Center(
+            Center(
               child: Text(
-                "Add New Material",
+                LocaleKeys.diver_AddNewMaterial.tr(),
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
@@ -586,24 +630,25 @@ class _AddMaterialBottomSheetState extends State<AddMaterialBottomSheet> {
             SizedBox(height: sh * 0.04),
             _buildOptionTile(
               icon: Icons.link,
-              title: "Add Link",
-              subtitle: "Paste a URL to external resource",
+              title: LocaleKeys.diver_AddLink.tr(),
+              subtitle: LocaleKeys.diver_PasteURL.tr(),
               isSelected: selectedOption == 'link',
               onTap: () => setState(() => selectedOption = 'link'),
             ),
             const Spacer(),
             _buildOptionTile(
               icon: Icons.picture_as_pdf,
-              title: "Upload PDF",
-              subtitle: "Select a PDF file from device",
+              title: LocaleKeys.diver_UploadPDF.tr(),
+              subtitle: LocaleKeys.diver_SelectPDF.tr(),
               isSelected: selectedOption == 'pdf',
               onTap: () => setState(() => selectedOption = 'pdf'),
             ),
             SizedBox(height: sh * 0.04),
-            if (selectedOption == 'link')
-              _buildUrlInput(sw, sh),
+            if (selectedOption == 'link') _buildUrlInput(sw, sh),
             if (selectedOption == 'pdf')
-              _buildFileUpload(sw, sh, Icons.picture_as_pdf, "Choose PDF File", () {
+              _buildFileUpload(
+                  sw, sh, Icons.picture_as_pdf, LocaleKeys.diver_ChoosePDF.tr(),
+                  () {
                 setState(() {
                   selectedFileName = "sample_document.pdf";
                 });
@@ -615,8 +660,8 @@ class _AddMaterialBottomSheetState extends State<AddMaterialBottomSheet> {
               child: ElevatedButton(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text("Material Added Successfully"),
+                    SnackBar(
+                      content: Text(LocaleKeys.diver_MaterialAdded.tr()),
                       backgroundColor: CourseDetailScreen.accent,
                     ),
                   );
@@ -630,8 +675,8 @@ class _AddMaterialBottomSheetState extends State<AddMaterialBottomSheet> {
                   ),
                   elevation: 10,
                 ),
-                child: const Text(
-                  "Save Material",
+                child: Text(
+                  LocaleKeys.diver_SaveMaterial.tr(),
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -661,7 +706,9 @@ class _AddMaterialBottomSheetState extends State<AddMaterialBottomSheet> {
           color: CourseDetailScreen.glassBg.withOpacity(isSelected ? 0.4 : 0.2),
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
-            color: isSelected ? CourseDetailScreen.accent : CourseDetailScreen.glassBorder,
+            color: isSelected
+                ? CourseDetailScreen.accent
+                : CourseDetailScreen.glassBorder,
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -699,7 +746,9 @@ class _AddMaterialBottomSheetState extends State<AddMaterialBottomSheet> {
               ),
             ),
             Icon(
-              isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+              isSelected
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_unchecked,
               color: CourseDetailScreen.accent,
               size: 24,
             ),
@@ -723,7 +772,7 @@ class _AddMaterialBottomSheetState extends State<AddMaterialBottomSheet> {
           fontSize: 16,
         ),
         decoration: InputDecoration(
-          labelText: "Enter Material URL",
+          labelText: LocaleKeys.diver_EnterMaterialURL.tr(),
           labelStyle: TextStyle(
             color: CourseDetailScreen.textSecondary,
             fontSize: 14,
@@ -746,7 +795,8 @@ class _AddMaterialBottomSheetState extends State<AddMaterialBottomSheet> {
     );
   }
 
-  Widget _buildFileUpload(double sw, double sh, IconData icon, String label, VoidCallback onTap) {
+  Widget _buildFileUpload(
+      double sw, double sh, IconData icon, String label, VoidCallback onTap) {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -761,11 +811,13 @@ class _AddMaterialBottomSheetState extends State<AddMaterialBottomSheet> {
             onTap: onTap,
             child: Container(
               width: double.infinity,
-              padding: EdgeInsets.symmetric(vertical: sh * 0.025, horizontal: sw * 0.05),
+              padding: EdgeInsets.symmetric(
+                  vertical: sh * 0.025, horizontal: sw * 0.05),
               decoration: BoxDecoration(
                 color: CourseDetailScreen.accent.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: CourseDetailScreen.accent.withOpacity(0.5)),
+                border: Border.all(
+                    color: CourseDetailScreen.accent.withOpacity(0.5)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -811,7 +863,7 @@ class _AddMaterialBottomSheetState extends State<AddMaterialBottomSheet> {
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      "Selected: $selectedFileName",
+                      "${LocaleKeys.diver_Selected.tr()}: $selectedFileName",
                       style: TextStyle(
                         color: CourseDetailScreen.textPrimary,
                         fontSize: 14,
@@ -877,9 +929,9 @@ class _AddVideoBottomSheetState extends State<AddVideoBottomSheet> {
               ),
             ),
             SizedBox(height: sh * 0.03),
-            const Center(
+            Center(
               child: Text(
-                "Add New Video",
+                LocaleKeys.diver_AddNewVideo.tr(),
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
@@ -890,24 +942,25 @@ class _AddVideoBottomSheetState extends State<AddVideoBottomSheet> {
             SizedBox(height: sh * 0.04),
             _buildOptionTile(
               icon: Icons.link,
-              title: "Add Link",
-              subtitle: "Paste a URL to video resource",
+              title: LocaleKeys.diver_AddLink.tr(),
+              subtitle: LocaleKeys.diver_PasteVideo.tr(),
               isSelected: selectedOption == 'link',
               onTap: () => setState(() => selectedOption = 'link'),
             ),
             SizedBox(height: sh * 0.02),
             _buildOptionTile(
               icon: Icons.video_file,
-              title: "Upload Video",
-              subtitle: "Select a video file from device",
+              title: LocaleKeys.diver_UploadVideo.tr(),
+              subtitle: LocaleKeys.diver_SelectVideo.tr(),
               isSelected: selectedOption == 'upload',
               onTap: () => setState(() => selectedOption = 'upload'),
             ),
             const Spacer(),
-            if (selectedOption == 'link')
-              _buildUrlInput(sw, sh),
+            if (selectedOption == 'link') _buildUrlInput(sw, sh),
             if (selectedOption == 'upload')
-              _buildFileUpload(sw, sh, Icons.video_file, "Choose Video File", () {
+              _buildFileUpload(
+                  sw, sh, Icons.video_file, LocaleKeys.diver_ChooseVideo.tr(),
+                  () {
                 setState(() {
                   selectedFileName = "sample_video.mp4";
                 });
@@ -919,8 +972,8 @@ class _AddVideoBottomSheetState extends State<AddVideoBottomSheet> {
               child: ElevatedButton(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text("Video Added Successfully"),
+                    SnackBar(
+                      content: Text(LocaleKeys.diver_VideoAdded.tr()),
                       backgroundColor: CourseDetailScreen.accent,
                     ),
                   );
@@ -934,8 +987,8 @@ class _AddVideoBottomSheetState extends State<AddVideoBottomSheet> {
                   ),
                   elevation: 10,
                 ),
-                child: const Text(
-                  "Save Video",
+                child: Text(
+                  LocaleKeys.diver_SaveVideo.tr(),
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -965,7 +1018,9 @@ class _AddVideoBottomSheetState extends State<AddVideoBottomSheet> {
           color: CourseDetailScreen.glassBg.withOpacity(isSelected ? 0.4 : 0.2),
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
-            color: isSelected ? CourseDetailScreen.accent : CourseDetailScreen.glassBorder,
+            color: isSelected
+                ? CourseDetailScreen.accent
+                : CourseDetailScreen.glassBorder,
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -1003,7 +1058,9 @@ class _AddVideoBottomSheetState extends State<AddVideoBottomSheet> {
               ),
             ),
             Icon(
-              isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+              isSelected
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_unchecked,
               color: CourseDetailScreen.accent,
               size: 24,
             ),
@@ -1027,7 +1084,7 @@ class _AddVideoBottomSheetState extends State<AddVideoBottomSheet> {
           fontSize: 16,
         ),
         decoration: InputDecoration(
-          labelText: "Enter Video URL",
+          labelText: LocaleKeys.diver_EnterVideoURL.tr(),
           labelStyle: TextStyle(
             color: CourseDetailScreen.textSecondary,
             fontSize: 14,
@@ -1050,7 +1107,8 @@ class _AddVideoBottomSheetState extends State<AddVideoBottomSheet> {
     );
   }
 
-  Widget _buildFileUpload(double sw, double sh, IconData icon, String label, VoidCallback onTap) {
+  Widget _buildFileUpload(
+      double sw, double sh, IconData icon, String label, VoidCallback onTap) {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -1065,11 +1123,13 @@ class _AddVideoBottomSheetState extends State<AddVideoBottomSheet> {
             onTap: onTap,
             child: Container(
               width: double.infinity,
-              padding: EdgeInsets.symmetric(vertical: sh * 0.025, horizontal: sw * 0.05),
+              padding: EdgeInsets.symmetric(
+                  vertical: sh * 0.025, horizontal: sw * 0.05),
               decoration: BoxDecoration(
                 color: CourseDetailScreen.accent.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: CourseDetailScreen.accent.withOpacity(0.5)),
+                border: Border.all(
+                    color: CourseDetailScreen.accent.withOpacity(0.5)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1115,7 +1175,7 @@ class _AddVideoBottomSheetState extends State<AddVideoBottomSheet> {
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      "Selected: $selectedFileName",
+                      "${LocaleKeys.diver_Selected.tr()}: $selectedFileName",
                       style: TextStyle(
                         color: CourseDetailScreen.textPrimary,
                         fontSize: 14,

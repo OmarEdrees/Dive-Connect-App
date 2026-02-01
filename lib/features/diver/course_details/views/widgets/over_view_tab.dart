@@ -1,5 +1,7 @@
 import 'package:dive_connect/core/utilies/sizes/sized_config.dart';
 import 'package:dive_connect/features/diver/course_details/views/widgets/course_info_row.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class OverViewTab extends StatelessWidget {
@@ -16,27 +18,27 @@ class OverViewTab extends StatelessWidget {
         children: [
           CourseInfoRow(
             icon: Icons.timer,
-            title: "Hours",
+            title: LocaleKeys.diver_Hours.tr(),
             value: "23",
           ),
           CourseInfoRow(
             icon: Icons.numbers,
-            title: "Divers",
+            title: LocaleKeys.diver_Divers.tr(),
             value: "55",
           ),
           CourseInfoRow(
             icon: Icons.person,
-            title: "Instructors",
+            title: LocaleKeys.diver_Instructors.tr(),
             value: "10",
           ),
           CourseInfoRow(
             icon: Icons.note,
-            title: "Lecturers In Academy",
+            title: LocaleKeys.diver_LecturersInAcademy.tr(),
             value: "10",
           ),
           CourseInfoRow(
             icon: Icons.person,
-            title: "Sections At Sea",
+            title: LocaleKeys.diver_Sections.tr(),
             value: "5",
           ),
         ],

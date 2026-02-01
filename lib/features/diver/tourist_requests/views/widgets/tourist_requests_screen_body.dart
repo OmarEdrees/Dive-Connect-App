@@ -23,7 +23,7 @@ class TouristRequestsScreenBody extends StatelessWidget {
           if (state is UpdateRequestStatusSuccess) {
             showCustomDialog(
               title: LocaleKeys.success.tr(),
-              description: "Request updated successfully",
+              description: LocaleKeys.diver_RequestUpdated.tr(),
               dialogType: DialogType.success,
             );
           }
@@ -50,7 +50,11 @@ class TouristRequestsScreenBody extends StatelessWidget {
             child: Column(
               children: [
                 CustomTabBar(
-                  tabs:  [LocaleKeys.status_waiting_for_diver.tr(),LocaleKeys.status_processing.tr(),LocaleKeys.status_completed.tr()],
+                  tabs: [
+                    LocaleKeys.status_waiting_for_diver.tr(),
+                    LocaleKeys.status_processing.tr(),
+                    LocaleKeys.status_completed.tr()
+                  ],
                 ),
                 SizedBox(height: SizeConfig.height * 0.02),
                 Expanded(
@@ -76,4 +80,3 @@ class TouristRequestsScreenBody extends StatelessWidget {
     );
   }
 }
-

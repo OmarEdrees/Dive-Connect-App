@@ -1,6 +1,8 @@
 import 'package:dive_connect/core/utilies/colors/app_colors.dart';
 import 'package:dive_connect/core/utilies/sizes/sized_config.dart';
 import 'package:dive_connect/features/diver/add_trip/views/widgets/trip_text_form_field.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class TripDetailsSection extends StatelessWidget {
@@ -29,29 +31,31 @@ class TripDetailsSection extends StatelessWidget {
             children: [
               TripTextFormField(
                 controller: nameController,
-                label: 'Trip Name',
+                label: LocaleKeys.diver_TripName.tr(),
                 icon: Icons.title,
                 validator: (value) =>
-                    value!.isEmpty ? 'Please enter a trip name' : null,
+                    value!.isEmpty ? LocaleKeys.diver_PleaseEnter.tr() : null,
               ),
               SizedBox(height: SizeConfig.height * 0.02),
               TripTextFormField(
                 controller: descriptionController,
-                label: 'Description',
+                label: LocaleKeys.diver_Description.tr(),
                 icon: Icons.description,
                 maxLines: 3,
-                validator: (value) =>
-                    value!.isEmpty ? 'Please enter a description' : null,
+                validator: (value) => value!.isEmpty
+                    ? LocaleKeys.diver_PleaseDescription.tr()
+                    : null,
               ),
               SizedBox(height: SizeConfig.height * 0.02),
               TripTextFormField(
                 controller: priceController,
-                label: 'Price (USD)',
+                label: '${LocaleKeys.diver_Price.tr()} (USD)',
                 icon: Icons.attach_money,
                 keyboardType: TextInputType.number,
                 validator: (value) {
-                  if (value!.isEmpty) return 'Please enter a price';
-                  if (double.tryParse(value) == null) return 'Invalid price';
+                  if (value!.isEmpty) return LocaleKeys.diver_enterPrice.tr();
+                  if (double.tryParse(value) == null)
+                    return LocaleKeys.diver_InvalidPrice.tr();
                   return null;
                 },
               ),

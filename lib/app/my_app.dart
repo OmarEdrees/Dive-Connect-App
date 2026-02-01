@@ -27,7 +27,8 @@ class MyApp extends StatelessWidget {
             theme: ThemeData(
               scaffoldBackgroundColor: AppColors.primaryColor,
             ),
-            locale: context.read<LocalizationCubit>().state,
+            locale: context.locale,
+            //locale: context.read<LocalizationCubit>().state,
             routes: AppRoutes.routes,
             initialRoute: RouteNames.splashScreen,
           );

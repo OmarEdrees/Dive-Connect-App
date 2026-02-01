@@ -26,7 +26,7 @@ class ProfileScreenBody extends StatelessWidget {
         onTap: () {},
       ),
       OptionItemModel(
-        title: "My trips",
+        title: LocaleKeys.tourist_MyTrips.tr(),
         icon: Icons.scuba_diving_rounded,
         onTap: () {
           Navigator.push(

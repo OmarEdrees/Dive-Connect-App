@@ -3,12 +3,15 @@ import 'dart:io';
 import 'package:dive_connect/core/utilies/colors/app_colors.dart';
 import 'package:dive_connect/core/utilies/sizes/sized_config.dart';
 import 'package:dive_connect/core/utilies/styles/app_text_styles.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ImagePickerSection extends StatelessWidget {
   const ImagePickerSection({
     super.key,
-    this.imagePath, this.onTap,
+    this.imagePath,
+    this.onTap,
   });
 
   final File? imagePath;
@@ -40,7 +43,7 @@ class ImagePickerSection extends StatelessWidget {
                           ),
                           SizedBox(height: SizeConfig.height * 0.01),
                           Text(
-                            'Add Trip Image',
+                            LocaleKeys.diver_AddTripImage.tr(),
                             style: AppTextStyles.title20WhiteW500,
                           ),
                         ],

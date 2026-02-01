@@ -5,6 +5,8 @@ import 'package:dive_connect/features/auth/select_role/views/widgets/custom_app_
 import 'package:dive_connect/features/diver/course_details/views/widgets/content_tab.dart';
 import 'package:dive_connect/features/diver/course_details/views/widgets/over_view_tab.dart';
 import 'package:dive_connect/features/diver/tourist_requests/views/widgets/custom_tab_bar.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class CourseDetailsScreenBody extends StatelessWidget {
@@ -33,7 +35,7 @@ class CourseDetailsScreenBody extends StatelessWidget {
             child: Column(
               children: [
                 CustomAppBar(
-                  title: "Dive Courses",
+                  title: LocaleKeys.diver_DiveCourses.tr(),
                 ),
                 SizedBox(height: SizeConfig.height * 0.02),
                 ClipRRect(
@@ -45,9 +47,13 @@ class CourseDetailsScreenBody extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: SizeConfig.height * 0.02),
-                Text("Dive Courses", style: AppTextStyles.title22WhiteBold),
+                Text(LocaleKeys.diver_DiveCourses.tr(),
+                    style: AppTextStyles.title22WhiteBold),
                 SizedBox(height: SizeConfig.height * 0.01),
-                CustomTabBar(tabs: ["Overview", "Content"]),
+                CustomTabBar(tabs: [
+                  LocaleKeys.diver_Overview.tr(),
+                  LocaleKeys.diver_Content.tr()
+                ]),
                 SizedBox(height: SizeConfig.height * 0.03),
                 Expanded(
                   child: TabBarView(
@@ -65,4 +71,3 @@ class CourseDetailsScreenBody extends StatelessWidget {
     );
   }
 }
-

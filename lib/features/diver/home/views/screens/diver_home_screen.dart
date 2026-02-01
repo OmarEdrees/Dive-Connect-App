@@ -103,7 +103,7 @@ class _DiverHomeScreenState extends State<DiverHomeScreen> {
                 ),
                 NavItem(
                   icon: CupertinoIcons.folder_solid,
-                  label: "Courses",
+                  label: LocaleKeys.diver_Courses.tr(),
                   index: 2,
                   isSelected: _selectedIndex == 2,
                   onTap: _updateSelectedIndex,
@@ -195,8 +195,8 @@ class WaitingForApprovalScreen extends StatelessWidget {
                 const SizedBox(height: 32),
 
                 /// Title
-                const Text(
-                  'Waiting for Approval',
+                Text(
+                  LocaleKeys.diver_WaitingFor.tr(),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white,
@@ -208,10 +208,8 @@ class WaitingForApprovalScreen extends StatelessWidget {
                 const SizedBox(height: 16),
 
                 /// Description
-                const Text(
-                  'Your account is currently under review.\n'
-                  'Our team is checking your information.\n'
-                  'You will be notified once your account is approved.',
+                Text(
+                  LocaleKeys.diver_YourAccount.tr(),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white70,
@@ -232,8 +230,8 @@ class WaitingForApprovalScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 32, vertical: 12),
                   ),
-                  child: const Text(
-                    'Logout',
+                  child: Text(
+                    LocaleKeys.diver_Logout.tr(),
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,

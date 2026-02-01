@@ -4,6 +4,8 @@ import 'package:dive_connect/features/diver/courses/views/widgets/course_card.da
 import 'package:dive_connect/features/diver/tourist_requests/views/widgets/custom_failure_message.dart';
 import 'package:dive_connect/features/diver/tourist_requests/views/widgets/loading_lottie.dart';
 import 'package:dive_connect/features/diver/tourist_requests/views/widgets/no_data_lottie.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:dive_connect/core/utilies/sizes/sized_config.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -82,7 +84,7 @@ class DivingCourseCard extends StatelessWidget {
                             color: Colors.blue.shade100.withOpacity(0.5),
                             borderRadius: BorderRadius.circular(12)),
                         child: Text(
-                          "Level: $difficulty",
+                          "${LocaleKeys.diver_Level.tr()}: $difficulty",
                           style: const TextStyle(
                               color: Color(0xff0788B8), fontSize: 12),
                         ),
@@ -95,7 +97,7 @@ class DivingCourseCard extends StatelessWidget {
                             color: Colors.blue.shade100.withOpacity(0.5),
                             borderRadius: BorderRadius.circular(12)),
                         child: Text(
-                          "Category: $category",
+                          "${LocaleKeys.diver_Category.tr()}: $category",
                           style: const TextStyle(
                               color: Color(0xff0788B8), fontSize: 12),
                         ),
@@ -107,7 +109,7 @@ class DivingCourseCard extends StatelessWidget {
                         decoration: BoxDecoration(
                             color: const Color(0xff0788B8),
                             borderRadius: BorderRadius.circular(14)),
-                        child: const Text("View",
+                        child: Text(LocaleKeys.diver_View.tr(),
                             style: TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold)),
@@ -144,14 +146,16 @@ class CoursesListView extends StatelessWidget {
             color: Colors.white,
             backgroundColor: AppColors.thirdColor,
             onRefresh: () => context.read<CoursesCubit>().getAllCourses(),
-            child: courses.isEmpty ? const NoDataLottie() : ListView.builder(
-              padding: EdgeInsets.only(top: SizeConfig.height * 0.01),
-              itemCount: courses.length,
-              itemBuilder: (context, index) => CourseCard(
-                key: ValueKey(courses[index].id),
-                course: courses[index],
-              ),
-            ),
+            child: courses.isEmpty
+                ? const NoDataLottie()
+                : ListView.builder(
+                    padding: EdgeInsets.only(top: SizeConfig.height * 0.01),
+                    itemCount: courses.length,
+                    itemBuilder: (context, index) => CourseCard(
+                      key: ValueKey(courses[index].id),
+                      course: courses[index],
+                    ),
+                  ),
           );
         },
       ),

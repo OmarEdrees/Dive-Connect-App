@@ -27,7 +27,8 @@ class DiverDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final args = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
+    final args =
+        ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
     final diver = DiverModel.fromJson(args);
     return Scaffold(
       body: CustomBackground(
@@ -103,7 +104,8 @@ class DiverDetailsScreen extends StatelessWidget {
                 onPressed: () {
                   context.pushNamed(RouteNames.chatScreen,
                       arguments: UserChatModel(
-                        id: getIt<CacheHelper>().getUserModel()!.id + diver.userId,
+                        id: getIt<CacheHelper>().getUserModel()!.id +
+                            diver.userId,
                         diverId: diver.userId,
                         touristId: getIt<CacheHelper>().getUserModel()!.id,
                         messages: [],
@@ -249,11 +251,13 @@ class VerifiedBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.verified, color: AppColors.accent, size: context.screenWidth * 0.04),
+          Icon(Icons.verified,
+              color: AppColors.accent, size: context.screenWidth * 0.04),
           SizedBox(width: context.screenWidth * 0.01),
           Text(
-            'Verified Diver',
-            style: AppTextStyles.title14White500.copyWith(color: AppColors.accent),
+            LocaleKeys.tourist_VerifiedDiver.tr(),
+            style:
+                AppTextStyles.title14White500.copyWith(color: AppColors.accent),
           ),
         ],
       ),
@@ -272,12 +276,18 @@ class PersonalInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return _buildGlassCard(
       context,
-      title: 'Personal Info',
+      title: LocaleKeys.tourist_PersonalInfo.tr(),
       icon: Icons.person,
       children: [
-        _buildInfoRow(context, 'Phone', diver.phoneNumber, Icons.phone),
-        _buildInfoRow(context, 'Date of Birth', diver.dateOfBirth?.toLocal().toString().split(' ')[0] ?? 'N/A', Icons.cake),
-        _buildInfoRow(context, 'Nationality', diver.nationality, Icons.flag),
+        _buildInfoRow(context, LocaleKeys.tourist_Phone.tr(), diver.phoneNumber,
+            Icons.phone),
+        _buildInfoRow(
+            context,
+            LocaleKeys.tourist_DateBirth.tr(),
+            diver.dateOfBirth?.toLocal().toString().split(' ')[0] ?? 'N/A',
+            Icons.cake),
+        _buildInfoRow(context, LocaleKeys.tourist_Nationality.tr(),
+            diver.nationality, Icons.flag),
       ],
     );
   }
@@ -294,12 +304,15 @@ class ExperienceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return _buildGlassCard(
       context,
-      title: 'Experience',
+      title: LocaleKeys.tourist_Experience.tr(),
       icon: Icons.explore,
       children: [
-        _buildInfoRow(context, 'Years of Experience', '${diver.divingExperienceYears} years', Icons.timer),
-        _buildInfoRow(context, 'Logged Dives', diver.numberOfLoggedDives?.toString() ?? 'N/A', Icons.countertops),
-        _buildInfoRow(context, 'Diving Locations', diver.divingLocations, Icons.location_on),
+        _buildInfoRow(context, LocaleKeys.tourist_YearsExperience.tr(),
+            '${diver.divingExperienceYears} years', Icons.timer),
+        _buildInfoRow(context, LocaleKeys.tourist_LoggedDives.tr(),
+            diver.numberOfLoggedDives?.toString() ?? 'N/A', Icons.countertops),
+        _buildInfoRow(context, LocaleKeys.tourist_DivingLocations.tr(),
+            diver.divingLocations, Icons.location_on),
       ],
     );
   }
@@ -316,11 +329,16 @@ class CertificationsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return _buildGlassCard(
       context,
-      title: 'Certifications',
+      title: LocaleKeys.tourist_Certifications.tr(),
       icon: Icons.card_membership,
       children: [
-        _buildInfoRow(context, 'CDWS Card Number', diver.cdwsCardNumber, Icons.credit_card),
-        _buildInfoRow(context, 'Expiry Date', diver.cdwsCardExpiryDate.toLocal().toString().split(' ')[0], Icons.date_range),
+        _buildInfoRow(context, LocaleKeys.tourist_CDWSCard.tr(),
+            diver.cdwsCardNumber, Icons.credit_card),
+        _buildInfoRow(
+            context,
+            LocaleKeys.tourist_ExpiryDate.tr(),
+            diver.cdwsCardExpiryDate.toLocal().toString().split(' ')[0],
+            Icons.date_range),
         if (diver.cdwsCardPhotoUrl.isNotEmpty)
           Padding(
             padding: EdgeInsets.only(top: context.screenHeight * 0.01),
@@ -331,8 +349,9 @@ class CertificationsCard extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (_) => Scaffold(
-                      appBar: AppBar(title: const Text('CDWS Card')),
-                      body: Center(child: Image.network(diver.cdwsCardPhotoUrl)),
+                      appBar: AppBar(title: Text(LocaleKeys.tourist_CDWS.tr())),
+                      body:
+                          Center(child: Image.network(diver.cdwsCardPhotoUrl)),
                     ),
                   ),
                 );
@@ -348,7 +367,8 @@ class CertificationsCard extends StatelessWidget {
               ),
             ),
           ),
-        _buildInfoRow(context, 'Other Certifications', diver.certifications, Icons.list_alt),
+        _buildInfoRow(context, LocaleKeys.tourist_OtherCertifications.tr(),
+            diver.certifications, Icons.list_alt),
       ],
     );
   }
@@ -365,12 +385,23 @@ class ServicesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return _buildGlassCard(
       context,
-      title: 'Services',
+      title: LocaleKeys.tourist_Services.tr(),
       icon: Icons.build,
       children: [
-        _buildInfoRow(context, 'Provides Equipment', diver.providesEquipment ? 'Yes' : 'No', Icons.inventory_2),
-        _buildInfoRow(context, 'Affiliated Dive Center', diver.affiliatedDiveCenter ?? 'Independent', Icons.business),
-        _buildInfoRow(context, 'Trip Types', diver.tripTypes, Icons.directions_boat),
+        _buildInfoRow(
+            context,
+            LocaleKeys.tourist_ProvidesEquipment.tr(),
+            diver.providesEquipment
+                ? LocaleKeys.tourist_Yes.tr()
+                : LocaleKeys.tourist_No.tr(),
+            Icons.inventory_2),
+        _buildInfoRow(
+            context,
+            LocaleKeys.tourist_AffiliatedDive.tr(),
+            diver.affiliatedDiveCenter ?? LocaleKeys.tourist_Independent.tr(),
+            Icons.business),
+        _buildInfoRow(context, LocaleKeys.tourist_TripTypes.tr(),
+            diver.tripTypes, Icons.directions_boat),
       ],
     );
   }
@@ -387,24 +418,29 @@ class LanguagesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return _buildGlassCard(
       context,
-      title: 'Languages',
+      title: LocaleKeys.tourist_Languages.tr(),
       icon: Icons.language,
       children: [
         Wrap(
           spacing: context.screenWidth * 0.02,
           runSpacing: context.screenHeight * 0.005,
-          children: diver.languages.map((lang) => Chip(
-            label: Text(lang, style: AppTextStyles.title12White500),
-            backgroundColor: AppColors.thirdColor.withOpacity(0.7),
-            side: BorderSide(color: Colors.white.withOpacity(0.5)),
-          )).toList(),
+          children: diver.languages
+              .map((lang) => Chip(
+                    label: Text(lang, style: AppTextStyles.title12White500),
+                    backgroundColor: AppColors.thirdColor.withOpacity(0.7),
+                    side: BorderSide(color: Colors.white.withOpacity(0.5)),
+                  ))
+              .toList(),
         ),
       ],
     );
   }
 }
 
-Widget _buildGlassCard(BuildContext context, {required String title, required IconData icon, required List<Widget> children}) {
+Widget _buildGlassCard(BuildContext context,
+    {required String title,
+    required IconData icon,
+    required List<Widget> children}) {
   return Container(
     width: double.infinity,
     padding: EdgeInsets.all(context.screenWidth * 0.04),
@@ -433,7 +469,9 @@ Widget _buildGlassCard(BuildContext context, {required String title, required Ic
       children: [
         Row(
           children: [
-            Icon(icon, color: Colors.white.withOpacity(0.8), size: context.screenWidth * 0.05),
+            Icon(icon,
+                color: Colors.white.withOpacity(0.8),
+                size: context.screenWidth * 0.05),
             SizedBox(width: context.screenWidth * 0.02),
             Text(
               title,
@@ -448,13 +486,16 @@ Widget _buildGlassCard(BuildContext context, {required String title, required Ic
   );
 }
 
-Widget _buildInfoRow(BuildContext context, String label, String value, IconData icon) {
+Widget _buildInfoRow(
+    BuildContext context, String label, String value, IconData icon) {
   return Padding(
     padding: EdgeInsets.symmetric(vertical: context.screenHeight * 0.005),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, color: Colors.white.withOpacity(0.6), size: context.screenWidth * 0.04),
+        Icon(icon,
+            color: Colors.white.withOpacity(0.6),
+            size: context.screenWidth * 0.04),
         SizedBox(width: context.screenWidth * 0.02),
         Expanded(
           child: RichText(
@@ -463,7 +504,8 @@ Widget _buildInfoRow(BuildContext context, String label, String value, IconData 
               children: [
                 TextSpan(
                   text: '$label: ',
-                  style: AppTextStyles.title14White500.copyWith(fontWeight: FontWeight.w500),
+                  style: AppTextStyles.title14White500
+                      .copyWith(fontWeight: FontWeight.w500),
                 ),
                 TextSpan(text: value),
               ],
@@ -483,12 +525,14 @@ class DiverStatsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return _buildGlassCard(
       context,
-      title: 'Quick Stats',
+      title: LocaleKeys.tourist_QuickStats.tr(),
       icon: Icons.analytics,
       children: [
         // Add dynamic stats here, e.g., response time, availability
-        _buildInfoRow(context, 'Availability', 'High Season', Icons.schedule),
-        _buildInfoRow(context, 'Response Rate', '95%', Icons.speed),
+        _buildInfoRow(context, LocaleKeys.tourist_Availability.tr(),
+            LocaleKeys.tourist_HighSeason.tr(), Icons.schedule),
+        _buildInfoRow(
+            context, LocaleKeys.tourist_ResponseRate.tr(), '95%', Icons.speed),
       ],
     );
   }

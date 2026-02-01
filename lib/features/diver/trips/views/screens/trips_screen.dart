@@ -10,6 +10,8 @@ import 'package:dive_connect/features/diver/trips/view_models/cubit/trips_cubit.
 import 'package:dive_connect/features/diver/trips/models/trip_model.dart'; // أضف هذا الإمبورت لـ TripModel (حذفت الـ import المكرر)
 import 'package:dive_connect/features/diver/trips/views/widgets/empty_lottie.dart';
 import 'package:dive_connect/features/tourist/home/models/trip_model.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart'; // أضف هذا الـ package إذا لم يكن موجودًا للتقييم بالنجوم (pubspec.yaml: flutter_rating_bar: ^4.0.1)
@@ -99,7 +101,7 @@ class TripsScreenBody extends StatelessWidget {
             } else {
               return Center(
                 child: Text(
-                  'Error loading trips',
+                  LocaleKeys.diver_ErrorLoadingTrips.tr(),
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: SizeConfig.width * 0.045,
@@ -147,8 +149,8 @@ class TripsScreenBody extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'My Dive Trips', // غيرت للإنجليزي
+                Text(
+                  LocaleKeys.diver_MyDiveTrips.tr(), // غيرت للإنجليزي
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 28,
@@ -163,7 +165,7 @@ class TripsScreenBody extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '$tripCount trips available', // عدد الرحلات بالإنجليزي
+                  '$tripCount ${LocaleKeys.diver_tripsAvailable.tr()}', // عدد الرحلات بالإنجليزي
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 16,
@@ -208,7 +210,8 @@ class TripCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white
             .withOpacity(0.15), // زدت الشفافية شوية للاندماج مع الخلفية
-        borderRadius: BorderRadius.circular(SizeConfig.width * 0.05), // زدت الـ radius لفخامة أكتر
+        borderRadius: BorderRadius.circular(
+            SizeConfig.width * 0.05), // زدت الـ radius لفخامة أكتر
         border: Border.all(color: Colors.white.withOpacity(0.2)), // إطار خفيف
         boxShadow: [
           BoxShadow(
@@ -243,11 +246,13 @@ class TripCard extends StatelessWidget {
                   top: SizeConfig.height * 0.015,
                   right: SizeConfig.height * 0.015,
                   child: Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: SizeConfig.width * 0.025, vertical: SizeConfig.height * 0.0075),
+                    padding: EdgeInsets.symmetric(
+                        horizontal: SizeConfig.width * 0.025,
+                        vertical: SizeConfig.height * 0.0075),
                     decoration: BoxDecoration(
                       color: Colors.black.withOpacity(0.8),
-                      borderRadius: BorderRadius.circular(SizeConfig.width * 0.04),
+                      borderRadius:
+                          BorderRadius.circular(SizeConfig.width * 0.04),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -294,7 +299,8 @@ class TripCard extends StatelessWidget {
             ),
             // تفاصيل الرحلة
             Padding(
-              padding: EdgeInsets.all(SizeConfig.width * 0.045), // زدت الـ padding
+              padding:
+                  EdgeInsets.all(SizeConfig.width * 0.045), // زدت الـ padding
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -398,12 +404,14 @@ class TripCard extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.secondryColor,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(SizeConfig.width * 0.03),
+                          borderRadius:
+                              BorderRadius.circular(SizeConfig.width * 0.03),
                         ),
-                        padding: EdgeInsets.symmetric(vertical: SizeConfig.height * 0.015),
+                        padding: EdgeInsets.symmetric(
+                            vertical: SizeConfig.height * 0.015),
                       ),
                       child: Text(
-                        'View Details',
+                        LocaleKeys.diver_ViewDetails.tr(),
                         style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,

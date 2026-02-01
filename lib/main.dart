@@ -1,4 +1,5 @@
 import 'package:dive_connect/app/my_app.dart';
+import 'package:dive_connect/app/view_models/language_cubit/language_cubit.dart';
 import 'package:dive_connect/core/di/dependancy_injection.dart';
 import 'package:dive_connect/core/notifications/fcm_notification.dart';
 import 'package:dive_connect/firebase_options.dart';
@@ -7,6 +8,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -43,7 +45,11 @@ Future<void> main() async {
       ],
       path: 'assets/lang',
       fallbackLocale: Locale('en'),
-      child: const MyApp(),
+      child: BlocProvider(
+        // اجعل الـ Provider هنا
+        create: (context) => LocalizationCubit(),
+        child: const MyApp(),
+      ),
     ),
   );
 }

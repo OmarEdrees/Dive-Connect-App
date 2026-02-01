@@ -1,3 +1,5 @@
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -14,7 +16,7 @@ class _PickLocationScreenState extends State<PickLocationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Pick Location")),
+      appBar: AppBar(title: Text(LocaleKeys.diver_PickLocation.tr())),
       body: GoogleMap(
         initialCameraPosition: CameraPosition(
           target: LatLng(27.0, 30.0), // Default Egypt

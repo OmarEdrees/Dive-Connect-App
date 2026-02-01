@@ -1,6 +1,8 @@
 import 'package:dive_connect/core/utilies/colors/app_colors.dart';
 import 'package:dive_connect/core/utilies/sizes/sized_config.dart';
 import 'package:dive_connect/core/utilies/styles/app_text_styles.dart';
+import 'package:dive_connect/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class AddCouses extends StatelessWidget {
@@ -36,7 +38,7 @@ class AddCouses extends StatelessWidget {
           ),
           SizedBox(width: SizeConfig.width * 0.02),
           Text(
-            "Add Courses",
+            LocaleKeys.diver_AddCourses.tr(),
             style: AppTextStyles.title24WhiteBold,
           ),
         ],

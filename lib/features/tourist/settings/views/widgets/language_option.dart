@@ -22,14 +22,14 @@ class LanguageOption extends StatelessWidget {
       onTap: () async {
         await context
             .read<LocalizationCubit>()
-            .changeLanguage(languageOptionModel.locale.languageCode);
+            .changeLanguage(context, languageOptionModel.locale.languageCode);
         context.pop();
         getIt<CacheHelper>().getUserModel()!.role == "diver"
             ? context.pushNamedAndRemoveUntil(RouteNames.diverHomeScreen)
             : context.pushNamedAndRemoveUntil(RouteNames.homeScreen);
         showCustomDialog(
             title: languageOptionModel.language,
-            description: languageOptionModel.locale.countryCode!,
+            description: languageOptionModel.locale.languageCode,
             dialogType: DialogType.success);
       },
       child: Container(

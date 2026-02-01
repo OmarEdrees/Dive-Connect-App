@@ -100,7 +100,7 @@ class TripDetails extends StatelessWidget {
                       TripDetailsInfoRow(
                         imagePath: AppSvgs.sites,
                         title:
-                            "Trip Location : ${tripModel.tripLocation}",
+                            "${LocaleKeys.tourist_TripLocation.tr()} : ${tripModel.tripLocation}",
                       ),
                     ],
                   ),

@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:dive_connect/core/cache/cache_helper.dart';
 import 'package:dive_connect/core/di/dependancy_injection.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -18,8 +19,9 @@ class LocalizationCubit extends Cubit<Locale> {
     }
   }
 
-  Future<void> changeLanguage(String languageCode) async {
+  Future<void> changeLanguage(BuildContext context, String languageCode) async {
     final newLocale = Locale(languageCode);
+    await context.setLocale(newLocale);
     await _cacheHelper.saveAppLocale(newLocale);
     emit(newLocale);
   }
